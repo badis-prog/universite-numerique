@@ -1,5 +1,5 @@
 {
-  "background_color": "#f7f2e7",
+  "background_color": "#07162e",
   "description": "Université personnelle : Coran, arabe, langues, santé, arts, nutrition, entraînement.",
   "display": "standalone",
   "icons": [
@@ -11,10 +11,10 @@
     }
   ],
   "lang": "fr",
-  "name": "Université numérique de Badis",
+  "name": "Al-Ma'rifa University",
   "orientation": "portrait",
   "scope": ".",
-  "short_name": "Université Badis",
+  "short_name": "Al-Ma'rifa",
   "start_url": ".",
-  "theme_color": "#0b1f3a"
+  "theme_color": "#07162e"
 }

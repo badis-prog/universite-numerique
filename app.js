@@ -337,4 +337,204 @@ window.importData=input=>{ const f=input.files[0]; if(!f)return; f.text().then(t
 if('serviceWorker' in navigator){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; });
+
+/* ---------- Refonte Al-Ma'rifa v2 : même données locales, écrans de la référence ---------- */
+S.quiz=S.quiz||[];S.done=S.done||{};S.levels=S.levels||{};S.meals=S.meals||[];S.weights=S.weights||[];S.training=S.training||[];S.library=S.library||[];S.prof=S.prof||[];S.checks=S.checks||{};
+const TABS2=[['home','🏠','Accueil'],['uni','🎓','Université'],['lib','📚','Bibliothèque'],['nutri','🍎','Nutrition'],['train','🏋️','Entraînement'],['more','•••','Plus']];
+const FGRAD={coran:'linear-gradient(160deg,#7a5a17,#2c1f05)',arabe:'linear-gradient(160deg,#14532d,#071f12)',langues:'linear-gradient(160deg,#1e40af,#0a173f)',sante:'linear-gradient(160deg,#0f766e,#042f2b)',arts:'linear-gradient(160deg,#6d28d9,#240b4d)'};
+const totalSubjects=FACULTIES.reduce((a,f)=>a+f.depts.reduce((x,d)=>x+d.subjects.length,0),0);
+function facultyOfSubject(name){for(const f of FACULTIES)for(const d of f.depts)if(d.subjects.some(s=>s.name===name))return f;return null;}
+function ringSVG(pct,big,small){const r=78,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(100,pct))/100);
+ return `<div class="ringwrap"><svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="${r}" fill="none" stroke="#e3d7b8" stroke-width="14"/><circle cx="95" cy="95" r="${r}" fill="none" stroke="#c9a227" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 95 95)"/></svg><div class="center"><b>${big}</b><span>${small}</span></div></div>`;}
+function render(){const cur=stack[stack.length-1];
+ $('#backBtn').style.visibility=stack.length>1?'visible':'hidden';
+ $('#bottomnav').innerHTML=TABS2.map(t=>`<button class="${stack[0].screen===t[0]?'active':''}" onclick="tab('${t[0]}')"><span class="nic">${t[1]}</span>${t[2]}</button>`).join('');
+ net();
+ ({home:scrHome,uni:scrUni,faculty:scrFaculty,dept:scrDept,subject:scrSubject,unit:scrUnit,quiz:scrQuiz,bulletin:scrResults,results:scrResults,prof:scrProf,lib:scrLib,nutri:scrNutri,train:scrTrain,excat:scrExCat,session:scrSession,export:scrExport,more:scrMore,profile:scrProfile,offline:scrOffline}[cur.screen]||scrHome)(cur);
+ app.focus({preventScroll:true});}
+function scrHome(){$('#crumb').textContent='Accueil';
+ const doneN=Object.keys(S.done).length,pct=totalSubjects?Math.round(doneN/totalSubjects*100):0;
+ const last=S.last?findSubject(S.last):null;
+ const kcal=S.meals.filter(x=>x.date===today()).reduce((a,x)=>a+ +x.kcal,0);
+ app.innerHTML=`
+ <section class="hero"><div class="arch"><div class="mosque">🕌</div><div class="uni">Al-Ma'rifa<br><b>University</b></div>
+ <p class="devise">« Seigneur, augmente-moi en science »</p></div>
+ <div class="salam"><h1>Salam Badis,</h1><p class="muted">Que la science soit ta lumière.</p></div></section>
+ ${row('📅',"Aujourd'hui",new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),`go('unit',{id:'arabe|Sarf (morphologie)|Sarf',level:'Débutant'})`)}
+ <div class="card"><b>Ma progression générale</b> <span style="float:right;font-size:24px"><b>${pct}%</b></span>
+ <div class="progressbar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+ <p class="muted small">${doneN} unité(s) cochée(s) sur ${totalSubjects} matières. Calculé depuis tes vraies cases, rien d'inventé.</p></div>
+ <h2>Reprendre là où tu t'es arrêté</h2>
+ ${last?`<button class="row fcard" onclick="go('unit',{id:'${S.last.replace(/'/g,"\\'")}',level:'${S.levels[S.last]||'Débutant'}'})"><span class="fthumb" style="background:${FGRAD[last.f.id]}">${last.f.icon}</span><span class="tx"><b>${esc(last.f.name)}</b><span>${esc(last.s.unit)}</span></span><span class="chev">›</span></button>`
+ :`<button class="row fcard" onclick="go('unit',{id:'coran|Mémorisation du Coran|Hifz et muraja‘a',level:'Débutant'})"><span class="fthumb" style="background:${FGRAD.coran}">📖</span><span class="tx"><b>Sciences Coraniques</b><span>Muraja'a — Al-Baqarah 26-35, début إِنَّ ٱللَّهَ</span></span><span class="chev">›</span></button>`}
+ <div class="grid3">
+  <button class="tile" onclick="tab('uni')"><span class="tic">🏛️</span>Facultés</button>
+  <button class="tile" onclick="go('prof')"><span class="tic">👨‍🏫</span>Professeur IA</button>
+  <button class="tile" onclick="tab('lib')"><span class="tic">📚</span>Bibliothèque</button>
+  <button class="tile" onclick="tab('nutri')"><span class="tic">🍎</span>Nutrition</button>
+  <button class="tile" onclick="tab('train')"><span class="tic">🏋️</span>Entraînement</button>
+  <button class="tile" onclick="tab('more')"><span class="tic">•••</span>Plus</button>
+ </div>
+ <h2>Prochaines évaluations</h2>
+ ${row('📝','Nahw — Quiz','À faire quand tu es prêt, note réelle',`go('quiz',{id:'arabe|Nahw (grammaire)|Nahw',level:'${S.levels['arabe|Nahw (grammaire)|Nahw']||'Débutant'}'})`)}
+ ${row('📝','Sarf — Quiz','Duo, هنّ contre أنتنّ, fins de conjugaison',`go('quiz',{id:'arabe|Sarf (morphologie)|Sarf',level:'Débutant'})`)}
+ <p class="muted small">Aujourd'hui : ${kcal} kcal notées, objectif 2 800 à 3 100. Données sur ton téléphone uniquement.</p>`;}
+function scrUni(){app.innerHTML=head('Université','Université','Explore et choisis ta voie')+`<h2>Nos 5 facultés</h2>`+
+ FACULTIES.map(f=>`<button class="row fcard" onclick="go('faculty',{fid:'${f.id}'})"><span class="fthumb" style="background:${FGRAD[f.id]}">${f.icon}</span><span class="tx"><b>${esc(f.name)}</b><span>${esc(f.depts.slice(0,3).map(d=>d.name).join(', '))}…</span></span><span class="chev">›</span></button>`).join('')+
+ `<h2>Modules autonomes</h2><div class="grid">
+ <button class="tile" onclick="tab('nutri')"><span class="tic">🍎</span>Nutrition</button>
+ <button class="tile" onclick="tab('train')"><span class="tic">🏋️</span>Entraînement</button></div>`+
+ row('📊','Mes résultats','Moyenne, par faculté, évolution réelle',`go('results')`)+
+ row('👨‍🏫','Professeur IA','Question, correction, dossier',`go('prof')`);}
+let lessonState=null;
+function scrUnit(c){const {f,d,s}=findSubject(c.id);S.last=c.id;save();
+ const blocks=lessonBlocks(f,d,s,c.level),key=c.id+'|'+c.level;
+ if(!lessonState||lessonState.key!==key)lessonState={key,page:0,tab:'lecon'};
+ const p=Math.min(lessonState.page,blocks.length-1);lessonState.page=p;
+ const tabs=`<div class="tabs">${[['lecon','Leçon'],['exos','Exercices'],['quiz','Quiz']].map(t=>`<button class="${lessonState.tab===t[0]?'on':''}" onclick="lessonTab('${t[0]}','${c.id.replace(/'/g,"\\'")}','${c.level}')">${t[1]}</button>`).join('')}</div>`;
+ let body='';
+ if(lessonState.tab==='lecon'){body=`
+  <div class="card"><span class="tag">Niveau : ${esc(c.level)}</span><h3>${esc(s.unit)}</h3>
+  <p><b>Objectifs du cours</b></p><p>✓ ${esc(s.goal)}</p><p>✓ Comprendre, pratiquer, puis évaluer. Maîtrise réelle avant le niveau suivant.</p></div>
+  <div class="lesson-block"><b>${p+1}. ${p===0?'Le cours':p===blocks.length-1?'À retenir':'La suite du cours'}</b>
+  <p class="${/[\u0600-\u06FF]/.test(blocks[p])&&blocks[p].length<90?'ar':''}">${esc(blocks[p])}</p>
+  ${s.name==='Nahw'&&p===1?`<div class="card" style="background:#efe3bd"><p class="ar">اَلْكِتَابُ عَلَى الطَّاوِلَةِ</p><p>« Le livre est sur la table. » Phrase nominale : elle commence par un nom.</p></div>`:''}
+  </div>
+  <div class="pager"><button onclick="lessonPage(-1)" aria-label="Précédent">‹</button><span>${p+1} / ${blocks.length}</span><button onclick="lessonPage(1)" aria-label="Suivant">›</button></div>
+  ${p<blocks.length-1?`<button class="btn" onclick="lessonPage(1)">Continuer →</button>`:`<button class="btn" onclick="lessonTab('exos','${c.id.replace(/'/g,"\\'")}','${c.level}')">Passer aux exercices →</button>`}`;}
+ else if(lessonState.tab==='exos'){body=`<div class="card"><h3>Exercices, tu essaies d'abord</h3>
+  <p>Écris ta réponse avec tes mots. Pour l'arabe, sans voyelles obligatoires. Elle est sauvegardée, correction par le professeur ensuite.</p>
+  <label>Ta réponse</label><textarea id="exoAns" placeholder="Ta réponse ici…"></textarea>
+  <button class="btn" onclick="saveExo('${esc(s.name).replace(/'/g,"\\'")}')">Sauvegarder ma réponse</button>
+  <button class="btn secondary" onclick="go('prof',{id:'${c.id.replace(/'/g,"\\'")}'})">Demander la correction</button></div>`;}
+ else{body=`<div class="card"><h3>Quiz noté</h3><p>Questions, correction expliquée, note sur 20 dans tes résultats réels.</p>
+  <button class="btn" onclick="go('quiz',{id:'${c.id.replace(/'/g,"\\'")}',level:'${c.level}'})">Commencer le quiz</button></div>`;}
+ app.innerHTML=head(s.name,s.name,s.unit)+tabs+body+
+ `<h2>À la toute fin : cocher</h2>
+ <label class="check"><input type="checkbox" ${S.done[key]?'checked':''} onchange="toggleDone('${key.replace(/'/g,"\\'")}',this.checked)"><span>Leçon lue et exercices essayés, niveau ${esc(c.level)}</span></label>
+ <label>Niveau actuel de cette matière</label>
+ <select onchange="setLevel('${c.id.replace(/'/g,"\\'")}',this.value)">${LEVELS.map(l=>`<option ${l===(S.levels[c.id]||'Débutant')?'selected':''}>${l}</option>`).join('')}</select>`;}
+window.lessonPage=d=>{if(lessonState){lessonState.page=Math.max(0,lessonState.page+d);render();}};
+window.lessonTab=(t,id,level)=>{if(lessonState)lessonState.tab=t;if(t==='quiz'){/* onglet quiz, pas de saut forcé */}render();};
+window.saveExo=subj=>{const v=$('#exoAns').value.trim();if(!v)return toast("Écris d'abord ta réponse.");S.prof.push({id:uid(),date:today(),subject:subj,q:'Exercice : '+v,correction:''});save();toast('Réponse sauvegardée dans ton dossier.');};
+function scrResults(){const m=avg(S.quiz.map(q=>q.note));
+ const byF={};S.quiz.forEach(q=>{const f=facultyOfSubject(q.subject);if(f)(byF[f.id]=byF[f.id]||[]).push(q.note);});
+ const pts=S.quiz.map((q,i)=>`${20+i*(260/Math.max(1,S.quiz.length-1||1))},${110-q.note*4.5}`).join(' ');
+ app.innerHTML=head('Résultats','Mes résultats','Depuis tes vraies notes uniquement.')+
+ `<div class="tabs"><button class="on">Vue générale</button><button onclick="go('bulletin')">Détails</button></div>
+ <div class="card" style="text-align:center"><b>Ma moyenne générale</b>
+ <div><span class="laurel">❦</span></div>
+ ${m===null?ringSVG(0,'—','aucune note encore'):ringSVG(m/20*100,m,'/ 20')}
+ <p><b>${m===null?'Fais ta première évaluation, ta moyenne apparaîtra ici.':m>=16?'Très bien ! 🎓':m>=14?'Bien. Continue.':m>=10?'En progrès. On consolide.':'On reprend les bases, sans lâcher.'}</b></p></div>
+ <h2>Par faculté</h2>
+ ${FACULTIES.map(f=>{const v=byF[f.id],a=v?avg(v):null;return `<div class="row"><span class="ic">${f.icon}</span><span class="tx"><b>${esc(f.name)}</b><span>${v?v.length+' évaluation(s)':'aucune note encore'}</span></span><b>${a===null?'—':a+'/20'}</b></div>`;}).join('')}
+ <div class="card"><b>Évolution de ma moyenne</b>
+ ${S.quiz.length>1?`<svg viewBox="0 0 300 130" style="width:100%"><polyline points="${pts}" fill="none" stroke="#c9a227" stroke-width="3"/>${S.quiz.map((q,i)=>`<circle cx="${20+i*(260/Math.max(1,S.quiz.length-1))}" cy="${110-q.note*4.5}" r="4" fill="#0b2447"/>`).join('')}</svg><p class="muted small">Tes ${S.quiz.length} évaluations, dans l'ordre.</p>`:'<p class="muted">Il faut au moins deux évaluations pour tracer ton évolution. Rien d\'inventé.</p>'}</div>
+ <h2>À la toute fin : progression</h2><p>${Object.keys(S.done).length} unité(s) cochée(s), ${S.quiz.length} évaluation(s).</p>`;}
+function scrProf(c){const subj=c.id?findSubject(c.id).s.name:'';
+ app.innerHTML=head('Professeur IA','Professeur IA','Honnête : aucune IA externe branchée ici, aucune clé. Tu écris, c\'est sauvegardé sur ton téléphone, tu copies pour Muse, tu colles sa correction.')+
+ `<div class="chat">
+ <div class="bubble">Salam Badis ! Je suis ton professeur. Pose-moi une question ou demande une explication sur ce que tu souhaites apprendre. Ici, ta question est sauvegardée puis envoyée à Muse par copier-coller.</div>
+ ${S.prof.slice(-8).map(p=>`<div class="bubble me"><span class="tag">${esc(p.subject||'Général')}</span><p>${esc(p.q)}</p></div>${p.correction?`<div class="bubble"><b>Correction :</b><p>${esc(p.correction)}</p></div>`:''}`).join('')}
+ </div>
+ <label>Matière</label><input id="profSubj" value="${esc(subj)}" placeholder="Ex : Nahw, Sarf, Hifz">
+ <label>Pose ta question…</label><textarea id="profQ" placeholder="Ex : Explique-moi la différence entre هنّ et أنتنّ"></textarea>
+ <button class="btn" onclick="saveProf()">Envoyer au dossier ➤</button>
+ <button class="btn secondary" onclick="copyProf()">Copier pour Muse</button>
+ <h2>Ton dossier professeur</h2>
+ ${S.prof.length?[...S.prof].reverse().map(p=>`<div class="card"><span class="tag">${esc(p.subject||'Général')}</span> <span class="muted small">${esc(p.date)}</span><p>${esc(p.q)}</p>${p.correction?`<p><b>Correction :</b> ${esc(p.correction)}</p>`:`<label>Coller la correction de Muse</label><textarea id="corr-${p.id}"></textarea><button class="btn secondary" onclick="saveCorr('${p.id}')">Enregistrer la correction</button>`}</div>`).join(''):'<div class="card">Aucune question sauvegardée pour l\'instant.</div>'}`;}
+let libFilter='Tous';
+function scrLib(){app.innerHTML=head('Bibliothèque','Bibliothèque','Rechercher, filtrer, télécharger tes fiches.')+
+ `<label>🔎 Rechercher un document…</label><input id="libSearch" placeholder="Tafsir, grammaire, anatomie…" oninput="filterLib(this.value)">
+ <div class="tabs">${['Tous','Cours','Livres','PDF'].map(t=>`<button class="${libFilter===t?'on':''}" onclick="setLibFilter('${t}')">${t}</button>`).join('')}</div>
+ <div id="libList"></div>
+ <h2>Ajouter un document</h2>
+ <label>Titre</label><input id="libTitle" placeholder="Titre du livre ou du PDF">
+ <label>Type</label><select id="libType"><option>Cours</option><option>Livres</option><option>PDF</option></select>
+ <label>Faculté / matière</label><input id="libCat" placeholder="Ex : Langue arabe, Sarf">
+ <label>Lien ou note</label><input id="libNote" placeholder="Lien, ou où il est rangé">
+ <button class="btn" onclick="addLib()">Ajouter à ma bibliothèque</button>
+ <p class="muted small">Téléchargement : fiche du document, ou lien s'il est renseigné. Les PDF eux-mêmes restent dans tes fichiers pour l'instant, catalogue hors ligne ici.</p>`;
+ filterLib('');}
+window.setLibFilter=t=>{libFilter=t;render();};
+window.filterLib=q=>{q=(q||'').toLowerCase();const items=S.library.filter(x=>(libFilter==='Tous'||(x.type||'Cours')===libFilter)&&(x.title+x.cat+x.note).toLowerCase().includes(q));
+ const el=$('#libList');if(!el)return;
+ el.innerHTML=items.length?items.map(x=>`<div class="row"><span class="ic">📄</span><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.cat||'')} · ${esc(x.type||'Cours')}</span></span><button class="btn secondary" style="width:auto;margin:0" onclick="downloadLib('${x.id}')" aria-label="Télécharger">⬇</button></div>`).join(''):'<div class="card">Aucun document dans ce filtre. Ajoute le premier ci-dessous.</div>';};
+window.addLib=()=>{const t=$('#libTitle').value.trim();if(!t)return toast('Donne un titre.');S.library.push({id:uid(),title:t,type:$('#libType').value,cat:$('#libCat').value.trim(),note:$('#libNote').value.trim()});save();toast('Ajouté.');render();};
+window.downloadLib=id=>{const x=S.library.find(y=>y.id===id);if(!x)return;
+ if(/^https?:\/\//.test(x.note)){window.open(x.note,'_blank');return;}
+ const blob=new Blob([x.title+'\n'+(x.cat||'')+'\n'+(x.note||'')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=x.title.replace(/[^\w-]+/g,'-')+'.txt';a.click();toast('Fiche téléchargée.');};
+function scrNutri(){const meals=S.meals.filter(x=>x.date===today());
+ const kcal=meals.reduce((a,x)=>a+ +x.kcal,0),prot=meals.reduce((a,x)=>a+(+x.prot||0),0),gluc=meals.reduce((a,x)=>a+(+x.gluc||0),0),lip=meals.reduce((a,x)=>a+(+x.lip||0),0);
+ const last=meals[meals.length-1];
+ const macro=(n,v,max,u)=>`<p style="margin-bottom:2px"><b>${n}</b> <span style="float:right">${v} ${u}</span></p><div class="bar"><i style="width:${Math.min(100,max?Math.round(v/max*100):0)}%"></i></div>`;
+ app.innerHTML=head('Nutrition','🍎 Nutrition','Objectif calorique 2 800 – 3 100 kcal/jour. Estimations étiquetées estimations.')+
+ `<div class="card" style="text-align:center"><b>Mon objectif calorique</b><p class="muted">2 800 – 3 100 kcal/jour</p>
+ ${ringSVG(kcal/2950*100,kcal,'kcal 🔥')}
+ ${macro('Protéines',prot,140,'g')}${macro('Glucides',gluc,390,'g')}${macro('Lipides',lip,90,'g')}
+ <p class="muted small">Barres depuis tes repas notés aujourd'hui. Glucides/lipides à 0 si non renseignés, rien d'inventé.</p></div>
+ <h2>Ajouter un repas</h2>
+ <label>Repas décrit en mots</label><input id="mealName" placeholder="Ex : poulet, riz, légumes">
+ <div class="grid"><div><label>Calories estimées</label><input id="mealKcal" type="number" inputmode="numeric"></div>
+ <div><label>Protéines (g)</label><input id="mealProt" type="number" inputmode="numeric"></div>
+ <div><label>Glucides (g)</label><input id="mealGluc" type="number" inputmode="numeric"></div>
+ <div><label>Lipides (g)</label><input id="mealLip" type="number" inputmode="numeric"></div></div>
+ <button class="btn" onclick="addMeal()">Ajouter un repas +</button>
+ <button class="btn secondary" onclick="quickShake()">+ Shake habituel, environ 1 000 kcal, estimation</button>
+ <h2>Mon dernier repas</h2>
+ ${last?`<div class="row"><span class="fthumb" style="background:linear-gradient(160deg,#b45309,#451a03)">🍽️</span><span class="tx"><b>${esc(last.name)}</b><span>≈ ${last.kcal} kcal · ${last.prot||0} g protéines (estimation)</span></span></div>`:'<div class="card">Rien noté aujourd\'hui. Sans culpabiliser, on note et on avance.</div>'}
+ <h2>Repas d'aujourd'hui</h2>
+ ${meals.length?meals.map(m=>`<div class="card"><b>${esc(m.name)}</b><br>${m.kcal} kcal, ${m.prot||0} g protéines <span class="muted small">(estimation)</span></div>`).join(''):''}
+ <h2>Pesée</h2><label>Poids en kg</label><input id="weight" type="number" step="0.1" inputmode="decimal" placeholder="Ex : 63,5">
+ <button class="btn secondary" onclick="addWeight()">Enregistrer la pesée</button>
+ ${S.weights.length?`<p>${[...S.weights].reverse().slice(0,7).map(w=>esc(w.date)+' : '+w.kg+' kg').join('<br>')}</p>`:''}
+ <h2>À la toute fin : bilan</h2><p>${S.meals.length} repas notés au total, ${S.weights.length} pesée(s).</p>`;}
+window.addMeal=()=>{const n=$('#mealName').value.trim(),k=+$('#mealKcal').value;if(!n||!k)return toast('Repas et calories estimées, s\'il te plaît.');S.meals.push({id:uid(),date:today(),name:n,kcal:k,prot:+$('#mealProt').value||0,gluc:+$('#mealGluc').value||0,lip:+$('#mealLip').value||0});save();toast('Repas enregistré.');render();};
+let timerLeft=0;
+function scrTrain(){app.innerHTML=head('Entraînement','🏋️ Entraînement','Sans matériel, reprise douce. Douleur : on adapte, on ne force pas.')+
+ `<div class="photo">🤸</div>
+ <h2>Programmes</h2>`+Object.entries(SESSIONS).map(([k,v])=>row('🏋️','Programme '+k+' — Full Body',v.join(', '),`go('session',{k:'${k}'})`)).join('')+
+ `<h2>Exercices par catégorie</h2>`+Object.keys(EXERCISES).map(cat=>row('›',cat,EXERCISES[cat].length+' exercices détaillés',`go('excat',{cat:'${cat}'})`)).join('')+
+ `<h2>À la toute fin : historique</h2>`+(S.training.length?[...S.training].reverse().slice(0,10).map(t=>`<div class="card"><b>${esc(t.name)}</b> · ${esc(t.date)}<br>${esc(t.detail)}</div>`).join(''):'<div class="card">Aucune séance notée. La première compte double.</div>');}
+function scrSession(c){const exs=SESSIONS[c.k].flatMap(cat=>EXERCISES[cat].slice(0,1).map(e=>({cat,e})));
+ app.innerHTML=head('Séance','Programme '+c.k,'Full Body · séance du jour. Coche chaque exercice fait.')+
+ `<div class="photo">💪</div>`+
+ exs.map(({e})=>{const ck=today()+'|'+c.k+'|'+e[0];return `<label class="check"><input type="checkbox" ${S.checks[ck]?'checked':''} onchange="toggleCheck('${ck.replace(/'/g,"\\'")}',this.checked)"><span><b>${esc(e[0])}</b> — ${esc(e[1])} × ${esc(e[2])}<br><span class="muted small">Zones : ${esc(e[4])}. ${esc(e[5])}</span></span></label>
+ <label>Séries faites, répétitions</label><input id="log-${esc(e[0])}" placeholder="Ex : 4 séries, 12, 11, 10, 9">
+ <button class="btn secondary" onclick="logEx('${esc(e[0]).replace(/'/g,"\\'")}')">Noter</button>`;}).join('')+
+ `<div class="card" style="text-align:center"><b>Temps de repos</b>
+ <div id="timerDisplay" style="font-size:52px;font-weight:800;color:var(--navy2)">${timerLeft?Math.floor(timerLeft/60)+':'+String(timerLeft%60).padStart(2,'0'):'01:30'}</div>
+ <button class="btn secondary" style="width:auto" onclick="startTimer(90)">▶ Repos 1:30</button>
+ <button class="btn secondary" style="width:auto" onclick="stopTimer()">⏸ Pause</button></div>
+ <button class="btn" onclick="finishSession('${c.k}')">Finir la séance</button>`;}
+window.toggleCheck=(k,v)=>{if(v)S.checks[k]=1;else delete S.checks[k];save();};
+window.startTimer=sec=>{clearInterval(timerInt);timerLeft=sec;const upd=()=>{const el=$('#timerDisplay');if(el)el.textContent=Math.floor(timerLeft/60)+':'+String(timerLeft%60).padStart(2,'0');};upd();
+ timerInt=setInterval(()=>{timerLeft--;upd();if(timerLeft<=0){clearInterval(timerInt);toast('Repos fini. Série suivante.');if(navigator.vibrate)navigator.vibrate(200);}},1000);};
+window.stopTimer=()=>{clearInterval(timerInt);toast('Minuteur en pause : '+timerLeft+' s restantes.');};
+function scrOffline(){app.innerHTML=head('Hors ligne','Mode hors ligne','')+
+ `<div style="text-align:center;padding:26px 0"><div style="font-size:76px;color:var(--gold2)">📴</div>
+ <h1>Mode hors ligne</h1><p class="muted">${navigator.onLine?'Tu es en ligne. Même sans connexion, tout ci-dessous reste accessible.':'Tu es hors connexion. Tout ci-dessous reste accessible.'}</p></div>
+ <div class="card"><p>Tu peux toujours accéder à :</p>
+ <p>✓ Tes cours téléchargés</p><p>✓ Tes notes et bulletins</p><p>✓ Ta bibliothèque</p><p>✓ Tes modules Nutrition et Entraînement</p>
+ <p class="muted small">Synchronisation dès le retour d'Internet : tes données restent d'abord sur ton téléphone, export possible dans Plus.</p></div>
+ <button class="btn" onclick="back()">Compris</button>`;}
+function scrMore(){app.innerHTML=head('Plus','Plus','Profil, résultats, hors ligne, données.')+
+ row('👤','Mon profil','Badis Mokhtar, objectifs, statistiques',`go('profile')`)+
+ row('📊','Mes résultats','Moyenne, facultés, évolution',`go('results')`)+
+ row('👨‍🏫','Professeur IA','Question, correction, dossier',`go('prof')`)+
+ row('📴','Mode hors ligne','Ce qui marche sans connexion',`go('offline')`)+
+ row('💾','Mes données','Exporter, importer, installation',`go('export')`);}
+function scrProfile(){const m=avg(S.quiz.map(q=>q.note));
+ app.innerHTML=head('Profil','Mon profil','')+
+ `<div class="card" style="display:flex;gap:15px;align-items:center"><div class="avatar">B</div>
+ <div><b style="font-size:22px">Badis Mokhtar</b><br><span class="muted">Étudiant, Al-Ma'rifa University<br>${S.quiz.length} évaluation(s), ${Object.keys(S.done).length} unité(s) cochée(s)${m===null?'':', moyenne '+m+'/20'}</span></div></div>`+
+ row('👤','Mon profil','Informations locales, aucun compte public',`go('profile')`)+
+ row('🎯','Mes objectifs','Coran, arabe, 2 800-3 100 kcal, renforcement',`tab('home')`)+
+ row('📊','Mes statistiques','Résultats réels, par faculté',`go('results')`)+
+ row('⚙️','Paramètres','Données, export, installation iPhone',`go('export')`)+
+ `<div class="row"><span class="ic">📴</span><span class="tx"><b>Mode hors ligne</b><span>${navigator.onLine?'En ligne, hors ligne prêt':'Hors ligne actif'}</span></span><input class="switch" type="checkbox" ${S.offlinePref?'checked':''} onchange="toggleOffline(this.checked)"></div>`+
+ row('❓','Aide & Guide','Installation, navigation, professeur',`go('export')`)+
+ row('ℹ️','À propos','Al-Ma\'rifa University, PWA personnelle',`go('offline')`)+
+ `<button class="btn secondary" onclick="toast('Aucun compte : tes données restent sur ton téléphone. Exporte avant de changer d appareil.')">Déconnexion</button>`;}
+window.toggleOffline=v=>{S.offlinePref=v;save();toast(v?'Préférence hors ligne activée. Tout reste local.':'Préférence hors ligne désactivée.');};
 render();
