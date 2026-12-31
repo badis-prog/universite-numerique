@@ -80,3 +80,62 @@ th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:va
 .switch{width:58px;height:32px;flex:none}
 @media(min-width:760px){main{max-width:680px}h1{font-size:36px}}
 @media(max-width:380px){body{font-size:16px}.hero .uni{font-size:29px}#bottomnav button{font-size:10px}}
+
+/* Version 5 : cours isolé long, fond clair très contrasté, croquis animés qui enseignent */
+.course{background:linear-gradient(180deg,#fffdf6,#fffaf0);color:#101c30;border:1.5px solid var(--gold);border-radius:20px;padding:18px 16px 8px;margin:12px 0;box-shadow:0 10px 28px #00000055;font-size:17.5px;line-height:1.6}
+.course-head{border-bottom:3px double var(--gold);padding-bottom:12px;margin-bottom:6px;text-align:center}
+.course-title{font-family:Georgia,serif;font-size:26px;line-height:1.25;color:var(--navy2);margin:10px 0 6px}
+.course-fam{color:#3d4a63;font-size:15px;margin:0}
+.course-sec{border-bottom:1px solid #e3d7b8;padding:14px 0}
+.course-sec:last-child{border-bottom:0}
+.course-h4{font-family:Georgia,serif;font-size:21px;color:var(--navy2);margin:2px 0 10px}
+.course p{margin:9px 0}
+.course-bullet{padding-left:20px;position:relative}
+.course-bullet:before{content:"•";position:absolute;left:4px;color:#8a6d12;font-weight:900}
+.course-list,.course-plan,.course-steps{margin:8px 0;padding-left:26px}
+.course-list li,.course-plan li,.course-steps li{margin:7px 0}
+.course-plan li::marker,.course-steps li::marker{color:#8a6d12;font-weight:900}
+.course-note{color:#3d4a63;font-size:15px;background:#f3ecd7;border:1px solid #d8c9a3;border-radius:12px;padding:10px 12px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border-radius:12px}
+.coursetable{width:100%;border-collapse:collapse;background:#fff;color:#101c30;font-size:15.5px;min-width:300px}
+.coursetable th{background:var(--navy2);color:#f6efdd;text-align:left;padding:10px;border:1px solid #8a6d12}
+.coursetable td{padding:9px 10px;border:1px solid #d8c9a3;vertical-align:top}
+.coursetable tbody tr:nth-child(even){background:#faf3df}
+.ar-cell{font-size:21px;direction:rtl;text-align:right;font-family:"Geeza Pro","Traditional Arabic",serif;line-height:1.7}
+td.ar-cell{text-align:right}
+.schema{margin:10px 0;background:#fdf6e0;border:1.5px solid #c9a227;border-radius:16px;padding:12px}
+.schema figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--navy2);margin-bottom:8px}
+.schema svg{width:100%;height:auto;display:block}
+.schema-leg{color:#2c3a55;font-size:15px;margin:8px 2px 2px}
+.pausebtn{flex:none;background:var(--navy2);color:#f6efdd;border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
+.symbolgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.symbolcard{background:#fff;border:1.5px solid #d8c9a3;border-radius:14px;padding:13px;text-align:center;display:flex;flex-direction:column;gap:5px;color:#2c3a55;font-size:14.5px}
+.symbolbig{font-size:34px;font-weight:800;color:var(--navy2);line-height:1.3}
+.course-resume{background:#eef2fa;border-left:6px solid var(--navy2);border-radius:10px;padding:12px 14px;font-weight:600}
+.fiche{background:#fffdf4;border:2px dashed #8a6d12;border-radius:16px;padding:14px;margin:14px 0}
+.fiche-line{border-bottom:1px dotted #c9b98a;padding:7px 2px;margin:0;font-weight:600}
+.erreurs li::marker{content:"✕ ";color:#5c4705;font-weight:900}
+/* Animations utiles et douces : flux, tracé des lettres, orbites, cœur, construction du plan */
+@keyframes flowdash{to{stroke-dashoffset:-24}}
+.flowline{stroke-dasharray:7 5;animation:flowdash 1.6s linear infinite}
+@keyframes drawpath{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.drawpath,.drawrect,.drawline{stroke-dasharray:420;animation:drawpath 3.2s ease forwards}
+@keyframes tracefill{0%{fill:transparent;stroke-dashoffset:260}70%{fill:transparent}100%{fill:#0b2447;stroke-dashoffset:0}}
+.traceletter{stroke-dasharray:260;animation:tracefill 2.6s ease forwards}
+@keyframes popin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop0{animation:popin .7s ease both}.pop1{animation:popin .7s .45s ease both}.pop2{animation:popin .7s .9s ease both}.pop3{animation:popin .7s 1.35s ease both}
+@keyframes pulsept{0%,100%{opacity:1}50%{opacity:.35}}
+.pulse{animation:pulsept 2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.045)}36%{transform:scale(1)}}
+.heartbeat{transform-origin:160px 84px;animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes orbitspin{to{transform:rotate(360deg)}}
+.orbit{transform-origin:160px 82px;animation:orbitspin 9s linear infinite}
+.orbit2{transform-origin:160px 82px;animation:orbitspin 13s linear infinite reverse}
+.orbit3{transform-origin:160px 82px;animation:orbitspin 17s linear infinite}
+.schema.anim-paused *{animation-play-state:paused !important}
+@media (prefers-reduced-motion: reduce){
+ .flowline,.drawpath,.drawrect,.drawline,.traceletter,.pop0,.pop1,.pop2,.pop3,.pulse,.heartbeat,.orbit,.orbit2,.orbit3{animation:none !important}
+ .drawpath,.drawrect,.drawline,.traceletter{stroke-dasharray:none}
+ .traceletter{fill:#0b2447}
+}
+@media(max-width:380px){.course{font-size:16.5px;padding:15px 12px 6px}.course-title{font-size:23px}.symbolgrid{grid-template-columns:1fr}}

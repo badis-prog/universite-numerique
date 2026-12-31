@@ -95,11 +95,169 @@ const subjectId=(f,d,s)=>`${f}|${d}|${s}`;
 function findSubject(id){ const [fid,dn,sn]=id.split('|'); const f=FACULTIES.find(x=>x.id===fid); const d=f.depts.find(x=>x.name===dn); const s=d.subjects.find(x=>x.name===sn); return {f,d,s}; }
 
 /* ---------- Leçons ---------- */
-function lessonBlocks(f,d,s,level){
-  const blocks=LESSONS[s.name];
-  if(blocks) return blocks;
-  return L(s.goal,s.unit,'Demande la suite au professeur dans l’onglet Exercices.','Écris un exemple avec tes mots, puis demande la correction.','Note les mots nouveaux de cette unité.','Une notion à la fois : comprise, essayée, corrigée.');
+/* ---------- Cours isolés Version 5 : gabarit adapté à chaque famille ---------- */
+const FAMILY={
+ coran:{nom:'Gabarit Coran',desc:'Page de mushaf, décomposition mot à mot, tajwid, écoute Shuraim / Sudais / Al-Husary puis récitation sans audio.'},
+ arabe:{nom:'Gabarit Arabe',desc:'Lettres et formes, racines en arbre, schémas de conjugaison et d’analyse. Écriture sans voyelles obligatoires.'},
+ langues:{nom:'Gabarit Langues',desc:'Alphabet et sons, phrases décomposées, dialogue à jouer à voix haute, écoute avec la voix de l’appareil si disponible.'},
+ sante:{nom:'Gabarit Santé',desc:'Croquis du corps annotés, systèmes reliés, cas d’enseignement. Enseignement théorique, pas conseil médical personnalisé.'},
+ arts:{nom:'Gabarit Arts et techniques',desc:'Croquis adaptés à la matière : plan, scène, atome, flux, écran ou entonnoir, symboles décomposés.'}};
+const TTSLANG={'Anglais':'en-GB','Espagnol':'es-ES','Allemand':'de-DE','Italien':'it-IT','Russe':'ru-RU','Japonais':'ja-JP','Mandarin':'zh-CN','Sarf':'ar','Nahw':'ar','Vocabulaire et racines':'ar','Lecture et compréhension':'ar','Compréhension orale':'ar','Expression orale':'ar','Expression écrite':'ar','Balagha':'ar'};
+function courseFor(s){ return (typeof COURSES!=='undefined'&&COURSES[s.name])||null; }
+function lessonBlocks(f,d,s,level){ const c=courseFor(s); return c?c.sections.map(x=>[x[0],x.slice(1).join(' ')]):[]; }
+const svgTxt=(x,y,t,size,anchor,fill,weight,cls)=>`<text x="${x}" y="${y}" font-size="${size||13}" text-anchor="${anchor||'middle'}" fill="${fill||'#14213a'}" font-weight="${weight||600}"${cls?` class="${cls}"`:''}>${esc(t)}</text>`;
+function schemaSVG(schema){
+ const [type,titre,labels,legende]=schema; const L=labels||[];
+ const box=(x,y,w,h,fill,stroke,cls)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill||'#fffaf0'}" stroke="${stroke||'#8a6d12'}" stroke-width="2"${cls?` class="${cls}"`:''}/>`;
+ const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0b2447" stroke-width="2.5" marker-end="url(#ah)" class="flowline"/>`;
+ let inner='';
+ if(type==='chaine'||type==='mushaf'||type==='flux'){
+   const n=L.length,w=300/Math.max(n,1);
+   if(type==='mushaf')inner+=`<rect x="8" y="8" width="304" height="150" rx="14" fill="#fdf6e0" stroke="#8a6d12" stroke-width="3"/><rect x="18" y="18" width="284" height="130" rx="10" fill="none" stroke="#c9a227" stroke-width="1.5"/>`;
+   L.forEach((t,i)=>{const x=14+i*w;inner+=box(x,52,w-16,58,i===0?'#0b2447':'#fffaf0','#8a6d12','pop'+(i%4))+svgTxt(x+(w-16)/2,78,t.split(' ')[0],13,'middle',i===0?'#f6efdd':'#14213a',800)+svgTxt(x+(w-16)/2,96,t.split(' ').slice(1).join(' '),10.5,'middle',i===0?'#e6c766':'#4b5872',600);
+     if(i<n-1)inner+=arrow(x+w-14,81,x+w-2,81);});
+   inner+=svgTxt(160,140,type==='mushaf'?'۝  ۝  ۝':'sens de lecture →',15,'middle','#8a6d12',700);
+ } else if(type==='arbre'){
+   inner+=box(95,10,130,40,'#0b2447','#8a6d12')+svgTxt(160,35,L[0],15,'middle','#f6efdd',800);
+   const kids=L.slice(1),w=300/Math.max(kids.length,1);
+   kids.forEach((t,i)=>{const x=10+i*w;inner+=`<path d="M160 50 C160 78 ${x+w/2} 66 ${x+w/2} 92" fill="none" stroke="#0b2447" stroke-width="2.5" class="flowline"/>`+box(x,94,w-10,52,'#fffaf0','#8a6d12','pop'+(i%4))+svgTxt(x+(w-10)/2,116,t.split(' ')[0],14,'middle','#14213a',800)+svgTxt(x+(w-10)/2,133,t.split(' ').slice(1).join(' '),10.5,'middle','#4b5872',600);});
+ } else if(type==='pyramide'){
+   const cols=['#0b2447','#274b7d','#c9a227'];
+   L.forEach((t,i)=>{const w=110+i*80,x=160-w/2,y=18+i*44;inner+=`<polygon points="${x},${y+38} ${x+w},${y+38} ${x+w-26},${y} ${x+26},${y}" fill="${cols[i%3]}" stroke="#8a6d12" stroke-width="2" class="pop${i%4}"/>`+svgTxt(160,y+26,t,14,'middle',i===2?'#231a02':'#f6efdd',800);});
+ } else if(type==='grille'){
+   L.forEach((t,i)=>{const x=14+(i%4)*74,y=18+Math.floor(i/4)*66;inner+=box(x,y,66,54,i<4?'#e9e2cf':'#fffaf0','#8a6d12','pop'+(i%4))+svgTxt(x+33,y+24,t.split(' ')[0],16,'middle','#0b2447',800)+svgTxt(x+33,y+42,t.split(' ').slice(1).join(' '),10.5,'middle','#4b5872',600);});
+ } else if(type==='dialogue'){
+   L.forEach((t,i)=>{const left=i%2===0,x=left?14:96,y=12+i*40;inner+=`<rect x="${x}" y="${y}" width="210" height="34" rx="16" fill="${left?'#fffaf0':'#0b2447'}" stroke="#8a6d12" stroke-width="2" class="pop${i%4}"/>`+svgTxt(x+105,y+22,t,12.5,'middle',left?'#14213a':'#f6efdd',700);});
+ } else if(type==='cyrillique'||type==='hiragana'){
+   L.forEach((t,i)=>{const x=16+(i%3)*100,y=14+Math.floor(i/3)*82;
+     inner+=box(x,y,88,72,'#fffaf0','#8a6d12')+`<text x="${x+44}" y="${y+54}" font-size="46" text-anchor="middle" fill="none" stroke="#0b2447" stroke-width="1.6" class="traceletter" style="animation-delay:${i*0.7}s">${esc(t)}</text>`+svgTxt(x+44,y+68,'trait par trait',9.5,'middle','#8a6d12',700);});
+ } else if(type==='tons'){
+   const paths=['M20 40 H140','M20 95 Q80 95 140 45','M20 55 Q80 120 140 50','M180 40 Q240 45 300 105'];
+   const cols=['#0b2447','#8a6d12','#274b7d','#5c4705'];
+   paths.forEach((p,i)=>{inner+=`<path d="${p}" fill="none" stroke="${cols[i]}" stroke-width="4" stroke-linecap="round" class="drawpath" style="animation-delay:${i*0.6}s"/>`;});
+   L.forEach((t,i)=>{const pos=[[80,28],[80,120],[80,150],[240,130]][i]||[160,150];inner+=svgTxt(pos[0],pos[1],t,13,'middle','#14213a',800);});
+ } else if(type==='profil'){
+   inner+=`<path d="M120 150 L120 60 Q120 14 172 14 Q228 14 232 66 L238 92 L226 96 L230 112 L218 118 L222 150 Z" fill="#f3e5c3" stroke="#0b2447" stroke-width="3"/>
+   <circle cx="196" cy="62" r="5" fill="#0b2447"/><path d="M150 150 L150 96 Q150 70 178 62" fill="none" stroke="#8a6d12" stroke-width="3" class="flowline"/>`;
+   const pts=[[252,96],[252,78],[210,34],[96,120]];
+   L.forEach((t,i)=>{const p=pts[i]||[160,160];inner+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#c9a227" stroke="#0b2447" stroke-width="2" class="pulse"/>`+svgTxt(p[0],p[1]-12,t,11.5,'middle','#14213a',800);});
+ } else if(type==='corps'){
+   inner+=`<circle cx="160" cy="26" r="17" fill="#f3e5c3" stroke="#0b2447" stroke-width="3"/>
+   <path d="M160 43 L160 96 M104 62 L216 62 M160 96 L126 152 M160 96 L194 152" stroke="#0b2447" stroke-width="13" stroke-linecap="round" fill="none"/>
+   <path d="M160 43 L160 96 M104 62 L216 62 M160 96 L126 152 M160 96 L194 152" stroke="#f3e5c3" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+   const pts=[[160,26],[138,66],[182,66],[146,86],[176,92],[146,104],[160,124]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length],side=i%2?268:52;inner+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#c9a227" stroke="#0b2447" stroke-width="2" class="pulse" style="animation-delay:${i*0.35}s"/><line x1="${p[0]}" y1="${p[1]}" x2="${side}" y2="${p[1]}" stroke="#8a6d12" stroke-width="1.5"/>`+svgTxt(side,p[1]+4,t,11.5,'middle','#14213a',800);});
+ } else if(type==='coeur'){
+   inner+=`<path d="M160 138 C90 96 92 34 132 30 C150 28 160 40 160 52 C160 40 170 28 188 30 C228 34 230 96 160 138Z" fill="#e8dcc0" stroke="#0b2447" stroke-width="3" class="heartbeat"/>
+   <path d="M160 52 C140 70 138 96 152 118 M160 52 C182 68 184 94 170 116" fill="none" stroke="#8a6d12" stroke-width="3" class="flowline"/>
+   <path d="M132 30 C120 12 104 10 92 18 M188 30 C200 12 216 10 228 18" fill="none" stroke="#274b7d" stroke-width="5" stroke-linecap="round" class="flowline"/>`;
+   const pts=[[70,20],[118,66],[118,104],[204,66],[204,104],[160,154]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length];inner+=svgTxt(p[0],p[1],t,11,'middle','#14213a',800);});
+ } else if(type==='assiette'){
+   inner+=`<circle cx="160" cy="82" r="72" fill="#fffaf0" stroke="#8a6d12" stroke-width="3"/><circle cx="160" cy="82" r="56" fill="none" stroke="#d8c9a3" stroke-width="2"/>
+   <path d="M160 82 L160 26 A56 56 0 0 1 208 110 Z" fill="#274b7d" opacity="0.85" class="pop0"/>
+   <path d="M160 82 L208 110 A56 56 0 0 1 112 110 Z" fill="#c9a227" opacity="0.9" class="pop1"/>
+   <path d="M160 82 L112 110 A56 56 0 0 1 160 26 Z" fill="#e9e2cf" class="pop2"/>`;
+   const pts=[[196,58],[160,124],[122,58],[262,82]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length];inner+=svgTxt(p[0],p[1],t,11.5,'middle',i===0?'#f6efdd':'#14213a',800);});
+ } else if(type==='mouvement'){
+   [0,1,2].forEach(i=>{const x=20+i*104,bend=i===1?16:0;
+     inner+=`<circle cx="${x+34}" cy="${44+bend}" r="11" fill="#f3e5c3" stroke="#0b2447" stroke-width="2.5"/>
+     <path d="M${x+40} ${54+bend} L${x+78} ${66+bend} M${x+44} ${56+bend} L${x+40} ${104} M${x+78} ${66+bend} L${x+86} ${104}" stroke="#0b2447" stroke-width="6" stroke-linecap="round" fill="none" class="pop${i}"/>
+     <line x1="${x+8}" y1="108" x2="${x+96}" y2="108" stroke="#8a6d12" stroke-width="3"/>`+svgTxt(x+50,132,L[i]||'',11,'middle','#14213a',800);});
+ } else if(type==='plan'){
+   inner+=`<rect x="30" y="16" width="260" height="128" fill="#fffaf0" stroke="#0b2447" stroke-width="5" class="drawrect"/>
+   <line x1="180" y1="16" x2="180" y2="96" stroke="#0b2447" stroke-width="4" class="drawline"/>
+   <path d="M180 96 A34 34 0 0 1 214 130" fill="none" stroke="#8a6d12" stroke-width="2.5" class="drawpath"/>
+   <line x1="70" y1="16" x2="140" y2="16" stroke="#c9a227" stroke-width="7"/>
+   <rect x="48" y="104" width="66" height="28" fill="#e9e2cf" stroke="#8a6d12" stroke-width="2" class="pop3"/>
+   <rect x="216" y="34" width="52" height="34" fill="#e9e2cf" stroke="#8a6d12" stroke-width="2" class="pop3"/>
+   <text x="292" y="30" font-size="13" fill="#0b2447" font-weight="800">N ↑</text>`;
+   const pts=[[105,64],[180,60],[206,118],[105,12],[82,122]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length];inner+=svgTxt(p[0],p[1],t,11,'middle','#14213a',800);});
+ } else if(type==='scene'){
+   inner+=`<rect x="16" y="128" width="288" height="10" fill="#8a6d12"/><path d="M16 10 L70 128 M304 10 L250 128" stroke="#c9a227" stroke-width="3" opacity="0.7"/>
+   <circle cx="160" cy="42" r="15" fill="#f3e5c3" stroke="#0b2447" stroke-width="3"/>
+   <path d="M160 57 L160 96 M122 70 L198 70 M160 96 L136 128 M160 96 L184 128" stroke="#0b2447" stroke-width="8" stroke-linecap="round" fill="none"/>
+   <path d="M186 34 Q206 42 186 52 M198 28 Q228 42 198 58" fill="none" stroke="#274b7d" stroke-width="3" class="flowline"/>`;
+   const pts=[[160,152],[96,96],[238,42],[238,74]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length];inner+=svgTxt(p[0],p[1],t,11.5,'middle','#14213a',800);});
+ } else if(type==='atome'){
+   inner+=`<g class="orbit"><ellipse cx="160" cy="82" rx="118" ry="42" fill="none" stroke="#274b7d" stroke-width="2.5"/><circle cx="278" cy="82" r="7" fill="#c9a227" stroke="#0b2447" stroke-width="2"/></g>
+   <g class="orbit2"><ellipse cx="160" cy="82" rx="118" ry="42" fill="none" stroke="#8a6d12" stroke-width="2.5" transform="rotate(60 160 82)"/><circle cx="219" cy="118" r="7" fill="#274b7d" stroke="#0b2447" stroke-width="2"/></g>
+   <g class="orbit3"><ellipse cx="160" cy="82" rx="118" ry="42" fill="none" stroke="#4b5872" stroke-width="2.5" transform="rotate(120 160 82)"/><circle cx="101" cy="118" r="7" fill="#0b2447"/></g>
+   <circle cx="146" cy="72" r="17" fill="#0b2447"/><circle cx="174" cy="72" r="17" fill="#c9a227"/><circle cx="146" cy="94" r="17" fill="#c9a227"/><circle cx="174" cy="94" r="17" fill="#0b2447"/>`;
+   const pts=[[160,156],[146,76],[174,98],[278,66]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length];inner+=svgTxt(p[0],p[1],t,11.5,'middle',i===1?'#f6efdd':'#14213a',800);});
+ } else if(type==='ecran'){
+   inner+=`<rect x="96" y="8" width="128" height="150" rx="18" fill="#fffaf0" stroke="#0b2447" stroke-width="3"/>
+   <rect x="108" y="24" width="104" height="30" rx="8" fill="#0b2447" class="pop0"/>
+   <rect x="108" y="62" width="104" height="24" rx="8" fill="#e9e2cf" stroke="#8a6d12" class="pop1"/>
+   <rect x="108" y="94" width="104" height="26" rx="13" fill="#c9a227" class="pop2"/>
+   <rect x="108" y="128" width="104" height="20" rx="6" fill="#fff" stroke="#9aa7bd" class="pop3"/>`;
+   const pts=[[160,43],[160,78],[160,111],[160,142]];
+   L.forEach((t,i)=>{const p=pts[i%pts.length];inner+=svgTxt(p[0],p[1],t,10.5,'middle',i===0?'#f6efdd':'#14213a',800);});
+ } else if(type==='entonnoir'){
+   const cols=['#0b2447','#274b7d','#8a6d12','#c9a227'];
+   L.forEach((t,i)=>{const w=280-i*56,x=160-w/2,y=14+i*38;inner+=`<polygon points="${x},${y} ${x+w},${y} ${x+w-24},${y+32} ${x+24},${y+32}" fill="${cols[i%4]}" stroke="#8a6d12" stroke-width="2" class="pop${i%4}"/>`+svgTxt(160,y+21,t,13,'middle',i===3?'#231a02':'#f6efdd',800);});
+ } else if(type==='vague'){
+   inner+=`<path d="M10 82 Q40 30 70 82 T130 82 T190 82 T250 82 T310 82" fill="none" stroke="#274b7d" stroke-width="4" class="drawpath"/>`;
+   L.forEach((t,i)=>{const x=44+i*76;inner+=`<circle cx="${x}" cy="56" r="6" fill="#c9a227" stroke="#0b2447" stroke-width="2" class="pulse" style="animation-delay:${i*0.4}s"/>`+svgTxt(x,36,t,15,'middle','#14213a',800);});
+ } else {
+   L.forEach((t,i)=>{inner+=box(30,14+i*38,260,30,'#fffaf0','#8a6d12','pop'+(i%4))+svgTxt(160,34+i*38,t,13,'middle','#14213a',700);});
+ }
+ return `<figure class="schema"><figcaption><b>${esc(titre)}</b>
+ <button type="button" class="pausebtn" onclick="toggleAnim(this)" aria-label="Mettre l’animation en pause">⏸ Pause animation</button></figcaption>
+ <svg viewBox="0 0 320 168" role="img" aria-label="${esc(titre)}" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#0b2447"/></marker></defs>
+ <rect x="0" y="0" width="320" height="168" rx="12" fill="#fdf6e0"/>${inner}</svg>
+ <p class="schema-leg">${esc(legende||'')}</p></figure>`;
 }
+window.toggleAnim=btn=>{const f=btn.closest('.schema');const off=f.classList.toggle('anim-paused');btn.textContent=off?'▶ Reprendre l’animation':'⏸ Pause animation';};
+window.speakLesson=(txt,lang)=>{try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);toast('Lecture avec la voix de l’appareil.');}catch(e){toast('Voix non disponible sur cet appareil : lis à voix haute.');}};
+const isAr=t=>/[\u0600-\u06FF]/.test(t);
+function tableHTML(t){
+ const [titre,cols,rows]=t;
+ return `<h4 class="course-h4">${esc(titre)}</h4><div class="tablewrap"><table class="coursetable"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+ <tbody>${rows.map(r=>`<tr>${r.map(cell=>`<td class="${isAr(cell)&&cell.length<40?'ar-cell':''}">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function renderCourse(f,d,s,level){
+ const c=courseFor(s),fam=FAMILY[f.id]||FAMILY.arts;
+ if(!c)return `<div class="course"><p>Leçon en préparation pour ${esc(s.name)}. Demande-la au professeur.</p></div>`;
+ const plan=[...c.sections.map(x=>x[0]),'Définitions à connaître',c.table[0],c.schema[1],c.decomp[0],'Symboles et signes à reproduire','Exemple guidé pas à pas','Erreurs fréquentes','Résumé et fiche à recopier'];
+ const tts=TTSLANG[s.name];
+ const speakTxt=c.decomp[2].map(r=>r[0]).join('. ');
+ return `<article class="course" aria-label="Leçon ${esc(s.name)}">
+ <div class="course-head"><span class="tag">${esc(fam.nom)}</span><span class="tag">Niveau : ${esc(level)}</span>
+ <h3 class="course-title">${esc(c.titre)}</h3><p class="course-fam">${esc(fam.desc)}</p></div>
+ <section class="course-sec"><h4 class="course-h4">Objectifs du cours</h4>
+ <ul class="course-list">${c.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>
+ <section class="course-sec"><h4 class="course-h4">Plan du cours</h4>
+ <ol class="course-plan">${plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+ <p class="course-note">Ceci est ton cours, isolé et complet. Lis-le en entier, dans l’ordre, en défilant. Les exercices viennent après, sur l’écran suivant.</p></section>
+ ${c.sections.map(sec=>`<section class="course-sec"><h4 class="course-h4">${esc(sec[0])}</h4>
+   ${sec.slice(1).map(p=>p.startsWith('• ')?`<p class="course-bullet">${esc(p.slice(2))}</p>`:`<p class="${isAr(p)&&p.length<90?'ar':''}">${esc(p)}</p>`).join('')}</section>`).join('')}
+ <section class="course-sec"><h4 class="course-h4">Définitions à connaître</h4>
+ <div class="tablewrap"><table class="coursetable"><thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+ <tbody>${c.defs.map(x=>`<tr><td class="${isAr(x[0])?'ar-cell':''}"><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></div></section>
+ <section class="course-sec">${tableHTML(c.table)}</section>
+ <section class="course-sec"><h4 class="course-h4">Croquis du cours, à reproduire à la main</h4>${schemaSVG(c.schema)}</section>
+ <section class="course-sec">${tableHTML(c.decomp)}
+ ${tts?`<button class="btn secondary" onclick="speakLesson('${esc(speakTxt).replace(/'/g,"\\'")}','${tts}')">🔊 Écouter la décomposition, voix de l’appareil</button>
+ <p class="course-note">Voix de synthèse de ton iPhone, si disponible : elle aide l’oreille, elle ne remplace pas un professeur. Pour le Coran, écoute Shuraim, Sudais ou Al-Husary.</p>`:''}</section>
+ <section class="course-sec"><h4 class="course-h4">Symboles et signes, à recopier</h4>
+ <div class="symbolgrid">${c.symboles.map(x=>`<div class="symbolcard"><span class="symbolbig ${isAr(x[0])?'ar-cell':''}">${esc(x[0])}</span><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('')}</div></section>
+ <section class="course-sec"><h4 class="course-h4">Exemple guidé, pas à pas</h4>
+ <ol class="course-steps">${c.exemple.map(e=>`<li>${esc(e)}</li>`).join('')}</ol></section>
+ <section class="course-sec"><h4 class="course-h4">Erreurs fréquentes</h4>
+ <ul class="course-list erreurs">${c.erreurs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></section>
+ <section class="course-sec"><h4 class="course-h4">Résumé, à retenir</h4><p class="course-resume">${esc(c.resume)}</p></section>
+ <section class="course-sec fiche"><h4 class="course-h4">✍️ Fiche à recopier dans ton cahier</h4>
+ ${c.fiche.map(l=>`<p class="fiche-line">${esc(l)}</p>`).join('')}
+ <p class="course-note">Recopie la fiche à la main, croquis compris. La main qui écrit ancre la mémoire.</p></section>
+ </article>`;
+}
+
 function quizFor(s){
   if(s.name==='Sarf') return [
     {q:'Présent, ils deux, verbe عَلِمَ : ?',c:['يَعْلَمَانِ','يَعْلَمُونَ','يَعْلَمْنَ'],a:0,why:'Duo présent : toujours ـانِ.'},
@@ -323,7 +481,7 @@ window.exportData=()=>{ const blob=new Blob([JSON.stringify(S,null,2)],{type:'ap
 window.importData=input=>{ const f=input.files[0]; if(!f)return; f.text().then(t=>{ try{ S=JSON.parse(t); save(); toast('Sauvegarde importée.'); tab('home'); }catch(e){ toast('Fichier illisible.'); } }); };
 
 /* ---------- PWA ---------- */
-if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=4').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
+if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=5').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; });
 
@@ -377,32 +535,37 @@ function scrUni(){app.innerHTML=head('Université','Université','Explore et cho
  row('👨‍🏫','Professeur IA','Question, correction, dossier',`go('prof')`);}
 let lessonState=null;
 function scrUnit(c){const {f,d,s}=findSubject(c.id);S.last=c.id;save();
- const blocks=lessonBlocks(f,d,s,c.level),key=c.id+'|'+c.level;
+ const key=c.id+'|'+c.level;
  if(!lessonState||lessonState.key!==key)lessonState={key,page:0,tab:'lecon'};
- const p=Math.min(lessonState.page,blocks.length-1);lessonState.page=p;
- const tabs=`<div class="tabs">${[['lecon','Leçon'],['exos','Exercices'],['quiz','Quiz']].map(t=>`<button class="${lessonState.tab===t[0]?'on':''}" onclick="lessonTab('${t[0]}','${c.id.replace(/'/g,"\\'")}','${c.level}')">${t[1]}</button>`).join('')}</div>`;
+ const tabs=`<div class="tabs">${[['lecon','📖 Leçon'],['exos','✍️ Exercices'],['quiz','📝 Quiz']].map(t=>`<button class="${lessonState.tab===t[0]?'on':''}" onclick="lessonTab('${t[0]}','${c.id.replace(/'/g,"\\'")}','${c.level}')">${t[1]}</button>`).join('')}</div>`;
  let body='';
- if(lessonState.tab==='lecon'){body=`
-  <div class="card"><span class="tag">Niveau : ${esc(c.level)}</span><h3>${esc(s.unit)}</h3></div>
-  <div class="lesson-block"><b>${esc(blocks[p][0])}</b>
-  <p class="${/[\u0600-\u06FF]/.test(blocks[p][1])&&blocks[p][1].length<90?'ar':''}">${esc(blocks[p][1])}</p>
-  </div>
-  <div class="pager"><button onclick="lessonPage(-1)" aria-label="Précédent">‹</button><span>${p+1} / ${blocks.length}</span><button onclick="lessonPage(1)" aria-label="Suivant">›</button></div>
-  ${p<blocks.length-1?`<button class="btn" onclick="lessonPage(1)">Continuer →</button>`:`<button class="btn" onclick="lessonTab('exos','${c.id.replace(/'/g,"\\'")}','${c.level}')">Passer aux exercices →</button>`}`;}
- else if(lessonState.tab==='exos'){body=`<div class="card"><h3>Exercices, tu essaies d'abord</h3>
-  <p>Écris ta réponse avec tes mots. Pour l'arabe, sans voyelles obligatoires. Elle est sauvegardée, correction par le professeur ensuite.</p>
+ if(lessonState.tab==='lecon'){
+  body=renderCourse(f,d,s,c.level)+
+  `<button class="btn" onclick="lessonTab('exos','${c.id.replace(/'/g,"\\'")}','${c.level}')">J’ai fini la leçon, passer aux exercices →</button>
+   <p class="muted small" style="text-align:center">La leçon d’abord, en entier. Les exercices ensuite, sur leur propre écran.</p>`;
+ } else if(lessonState.tab==='exos'){
+  body=`<div class="card"><h3>Exercices, tu essaies d’abord</h3>
+  <p>Relis la fiche à recopier de la leçon, puis écris ta réponse avec tes mots. Pour l’arabe, sans voyelles obligatoires. Elle est sauvegardée sur ton téléphone, correction par le professeur ensuite.</p>
   <label>Ta réponse</label><textarea id="exoAns" placeholder="Ta réponse ici…"></textarea>
-  <button class="btn" onclick="saveExo('${esc(s.name).replace(/'/g,"\\'")}')">Sauvegarder ma réponse</button>
-  <button class="btn secondary" onclick="go('prof',{id:'${c.id.replace(/'/g,"\\'")}'})">Demander la correction</button></div>`;}
- else{body=`<div class="card"><h3>Quiz noté</h3><p>Questions, correction expliquée, note sur 20 dans tes résultats réels.</p>
-  <button class="btn" onclick="go('quiz',{id:'${c.id.replace(/'/g,"\\'")}',level:'${c.level}'})">Commencer le quiz</button></div>`;}
- app.innerHTML=head(s.name,s.name,s.unit)+tabs+body+
- `<h2>À la toute fin : cocher</h2>
- <label class="check"><input type="checkbox" ${S.done[key]?'checked':''} onchange="toggleDone('${key.replace(/'/g,"\\'")}',this.checked)"><span>Leçon lue et exercices essayés, niveau ${esc(c.level)}</span></label>
- <label>Niveau actuel de cette matière</label>
- <select onchange="setLevel('${c.id.replace(/'/g,"\\'")}',this.value)">${LEVELS.map(l=>`<option ${l===(S.levels[c.id]||'Débutant')?'selected':''}>${l}</option>`).join('')}</select>`;}
+  <button class="btn" onclick="saveExo('${esc(s.name).replace(/'/g,"\\'")}')">Sauvegarder ma réponse</button></div>
+  <div class="card"><h3>Quiz noté</h3><p>Questions, correction expliquée, note sur 20 dans tes résultats réels.</p>
+  <button class="btn secondary" onclick="go('quiz',{id:'${c.id.replace(/'/g,"\\'")}',level:'${c.level}'})">Commencer le quiz</button></div>
+  <h2>Ensuite : aide du professeur</h2>
+  ${row('👨‍🏫','Aide du professeur','Bloqué ? Écris ta question, elle est sauvegardée',`go('prof',{id:'${c.id.replace(/'/g,"\\'")}'})`)}
+  <h2>À la toute fin : cocher</h2>
+  <label class="check"><input type="checkbox" ${S.done[key]?'checked':''} onchange="toggleDone('${key.replace(/'/g,"\\'")}',this.checked)"><span>Leçon lue et exercices essayés, niveau ${esc(c.level)}</span></label>
+  <label>Niveau actuel de cette matière</label>
+  <select onchange="setLevel('${c.id.replace(/'/g,"\\'")}',this.value)">${LEVELS.map(l=>`<option ${l===(S.levels[c.id]||'Débutant')?'selected':''}>${l}</option>`).join('')}</select>
+  <h2>À la toute fin : progression</h2><p>${Object.keys(S.done).length} unité(s) cochée(s) sur ${totalSubjects} matières, ${S.quiz.length} évaluation(s). Depuis tes vraies cases, rien d’inventé.</p>`;
+ } else {
+  body=`<div class="card"><h3>Quiz noté</h3><p>Questions, correction expliquée, note sur 20 dans tes résultats réels. Fais d’abord la leçon, puis les exercices.</p>
+  <button class="btn" onclick="go('quiz',{id:'${c.id.replace(/'/g,"\\'")}',level:'${c.level}'})">Commencer le quiz</button>
+  <button class="btn secondary" onclick="lessonTab('lecon','${c.id.replace(/'/g,"\\'")}','${c.level}')">Retour à la leçon</button></div>`;
+ }
+ app.innerHTML=head(s.name,s.name,s.unit)+tabs+body;
+ window.scrollTo(0,0);}
 window.lessonPage=d=>{if(lessonState){lessonState.page=Math.max(0,lessonState.page+d);render();}};
-window.lessonTab=(t,id,level)=>{if(lessonState)lessonState.tab=t;if(t==='quiz'){/* onglet quiz, pas de saut forcé */}render();};
+window.lessonTab=(t,id,level)=>{if(lessonState)lessonState.tab=t;render();window.scrollTo(0,0);};
 window.saveExo=subj=>{const v=$('#exoAns').value.trim();if(!v)return toast("Écris d'abord ta réponse.");S.prof.push({id:uid(),date:today(),subject:subj,q:'Exercice : '+v,correction:''});save();toast('Réponse sauvegardée dans ton dossier.');};
 function scrResults(){const m=avg(S.quiz.map(q=>q.note));
  const byF={};S.quiz.forEach(q=>{const f=facultyOfSubject(q.subject);if(f)(byF[f.id]=byF[f.id]||[]).push(q.note);});
