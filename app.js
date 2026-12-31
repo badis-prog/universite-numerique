@@ -491,7 +491,7 @@ window.exportData=()=>{ const blob=new Blob([JSON.stringify(S,null,2)],{type:'ap
 window.importData=input=>{ const f=input.files[0]; if(!f)return; f.text().then(t=>{ try{ S=JSON.parse(t); save(); toast('Sauvegarde importée.'); tab('home'); }catch(e){ toast('Fichier illisible.'); } }); };
 
 /* ---------- PWA ---------- */
-if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=6').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
+if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=7').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; });
 

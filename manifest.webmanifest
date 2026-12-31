@@ -1,6 +1,6 @@
 {
   "background_color": "#07162e",
-  "description": "Université personnelle : Coran, arabe, langues, santé, arts, nutrition, entraînement.",
+  "description": "Université personnelle : Coran, arabe, langues, santé, arts, nutrition, sport.",
   "display": "standalone",
   "icons": [
     {
@@ -15,6 +15,6 @@
   "orientation": "portrait",
   "scope": ".",
   "short_name": "Al-Ma'rifa",
-  "start_url": ".?v=6",
+  "start_url": ".?v=7",
   "theme_color": "#07162e"
 }

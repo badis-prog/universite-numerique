@@ -153,3 +153,20 @@ td.ar-cell{text-align:right}
 .animbtns{display:flex;gap:6px;flex:none}
 .nextlesson summary{cursor:pointer;font-weight:800;color:var(--navy2);background:#eef2fa;border:1.5px solid #8a6d12;border-radius:12px;padding:12px;min-height:44px}
 @media (prefers-reduced-motion: reduce){.schema.anim-live *{animation:none !important}.schema .traceletter{fill:#0b2447;stroke-dasharray:none}}
+
+/* Version 7 : Maintenant, muraja'a, langues audio, sport animé */
+.btn.maintenant{font-size:26px;padding:22px 16px;line-height:1.25;background:linear-gradient(160deg,#e6c766,#c9a227);color:#231a02;border:2px solid #f6efdd}
+.btn.maintenant span{font-size:18px}
+.row.locked{opacity:.75;border-style:dashed}
+.nextstep{margin-top:18px}
+.firstword{text-align:center;background:#fffdf6;color:#101c30}
+.ar-big{font-size:44px;line-height:1.7;font-family:"Geeza Pro","Traditional Arabic",serif;color:var(--navy2)}
+.ar-mid{font-size:22px;font-family:"Geeza Pro","Traditional Arabic",serif}
+.ar-text{font-size:26px;line-height:2.1;font-family:"Geeza Pro","Traditional Arabic",serif}
+.ayahnum{color:#8a6d12;font-size:18px}
+.audiov7{width:auto;margin:0;flex:none}
+@keyframes pushup{0%,100%{transform:translateY(0)}50%{transform:translateY(13px)}}
+.pushanim{animation:pushup 1.8s ease-in-out infinite}
+@keyframes pullup{0%,100%{transform:translateY(10px)}50%{transform:translateY(-8px)}}
+.pullanim{animation:pullup 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.pushanim,.pullanim{animation:none}}
