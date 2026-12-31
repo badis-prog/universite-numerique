@@ -207,13 +207,19 @@ function schemaSVG(schema){
    L.forEach((t,i)=>{inner+=box(30,14+i*38,260,30,'#fffaf0','#8a6d12','pop'+(i%4))+svgTxt(160,34+i*38,t,13,'middle','#14213a',700);});
  }
  return `<figure class="schema"><figcaption><b>${esc(titre)}</b>
- <button type="button" class="pausebtn" onclick="toggleAnim(this)" aria-label="Mettre l’animation en pause">⏸ Pause animation</button></figcaption>
+ <span class="animbtns"><button type="button" class="pausebtn" onclick="replayAnim(this)" aria-label="Rejouer l’animation">↻ Rejouer</button><button type="button" class="pausebtn" onclick="toggleAnim(this)" aria-label="Mettre l’animation en pause">⏸ Pause</button></span></figcaption>
  <svg viewBox="0 0 320 168" role="img" aria-label="${esc(titre)}" xmlns="http://www.w3.org/2000/svg">
  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#0b2447"/></marker></defs>
  <rect x="0" y="0" width="320" height="168" rx="12" fill="#fdf6e0"/>${inner}</svg>
  <p class="schema-leg">${esc(legende||'')}</p></figure>`;
 }
-window.toggleAnim=btn=>{const f=btn.closest('.schema');const off=f.classList.toggle('anim-paused');btn.textContent=off?'▶ Reprendre l’animation':'⏸ Pause animation';};
+window.toggleAnim=btn=>{const f=btn.closest('.schema');f.classList.add('anim-live');const off=f.classList.toggle('anim-paused');btn.textContent=off?'▶ Reprendre':'⏸ Pause';};
+window.replayAnim=btn=>{const f=btn.closest('.schema');f.classList.remove('anim-paused','anim-live');void f.offsetWidth;requestAnimationFrame(()=>f.classList.add('anim-live'));};
+function initAnims(root){const figs=(root||document).querySelectorAll('.schema:not([data-anim-init])');figs.forEach(f=>{f.dataset.animInit='1';
+ if(!('IntersectionObserver' in window)){f.classList.add('anim-live');return;}
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.add('anim-live');io.disconnect();}});},{threshold:0.25});io.observe(f);});}
+if('MutationObserver' in window){new MutationObserver(()=>initAnims(document)).observe(document.documentElement,{childList:true,subtree:true});}
+addEventListener('DOMContentLoaded',()=>initAnims(document));
 window.speakLesson=(txt,lang)=>{try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);toast('Lecture avec la voix de l’appareil.');}catch(e){toast('Voix non disponible sur cet appareil : lis à voix haute.');}};
 const isAr=t=>/[\u0600-\u06FF]/.test(t);
 function tableHTML(t){
@@ -224,7 +230,7 @@ function tableHTML(t){
 function renderCourse(f,d,s,level){
  const c=courseFor(s),fam=FAMILY[f.id]||FAMILY.arts;
  if(!c)return `<div class="course"><p>Leçon en préparation pour ${esc(s.name)}. Demande-la au professeur.</p></div>`;
- const fond=(typeof FOUNDATIONS!=='undefined'&&FOUNDATIONS[s.name])||null;
+ const fond=(typeof FOUNDATIONS!=='undefined'&&FOUNDATIONS[s.name])||null; const zeroFirst=fond&&f.id!=='coran'&&f.id!=='arabe';
  const plan=[...(fond?[fond.titre]:[]),...c.sections.map(x=>x[0]),'Définitions à connaître',c.table[0],c.schema[1],c.decomp[0],'Symboles et signes à reproduire','Exemple guidé pas à pas','Erreurs fréquentes','Résumé et fiche à recopier'];
  const tts=TTSLANG[s.name];
  const speakTxt=c.decomp[2].map(r=>r[0]).join('. ');
@@ -236,7 +242,8 @@ function renderCourse(f,d,s,level){
  <section class="course-sec"><h4 class="course-h4">Plan du cours</h4>
  <ol class="course-plan">${plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
  <p class="course-note">Ceci est ton cours, isolé et complet. Lis-le en entier, dans l’ordre, en défilant. Les fondations d’abord : aucune notion n’est utilisée avant d’être enseignée. Les exercices viennent après, sur l’écran suivant.</p></section>
- ${fond?`<section class="course-sec fondations"><h4 class="course-h4">${esc(fond.titre)}</h4><p>${esc(fond.intro)}</p>${tableHTML(fond.table)}<h4 class="course-h4">Entraînement de base, dans l’ordre</h4><ol class="course-steps">${fond.steps.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p class="course-resume">✅ Contrôle avant de continuer : ${esc(fond.check)}</p></section>`:''}
+ ${fond?`<section class="course-sec fondations"><h4 class="course-h4">${esc(fond.titre)}</h4><p>${esc(fond.intro)}</p>${tableHTML(fond.table)}<h4 class="course-h4">Entraînement de base, dans l’ordre</h4><ol class="course-steps">${fond.steps.map(e=>`<li>${esc(e)}</li>`).join('')}</ol>${zeroFirst?`<h4 class="course-h4">Croquis animé des fondations, à reproduire</h4>${schemaSVG(c.schema)}<p class="course-note">L’animation démarre quand le croquis arrive à l’écran. Boutons Rejouer et Pause au-dessus du croquis. Si l’animation ne part pas, le croquis reste lisible en fixe : suis les lettres et les flèches dans l’ordre.</p>`:''}<p class="course-resume">✅ Contrôle avant de continuer : ${esc(fond.check)}</p></section>`:''}
+ ${zeroFirst?`<section class="course-sec"><h4 class="course-h4">Après les fondations seulement</h4><p class="course-note">Tu pars de zéro dans cette matière, comme un enfant qui apprend : cette première leçon s’arrête aux fondations ci-dessus. Fais le contrôle, entraîne-toi, puis ouvre la suite. Aucun mot, aucune phrase, aucun cas avant les bases.</p><details class="nextlesson"><summary>Leçon suivante, à ouvrir après le contrôle des fondations</summary>`:''}
  ${c.sections.map(sec=>`<section class="course-sec"><h4 class="course-h4">${esc(sec[0])}</h4>
    ${sec.slice(1).map(p=>p.startsWith('• ')?`<p class="course-bullet">${esc(p.slice(2))}</p>`:`<p class="${isAr(p)&&p.length<90?'ar':''}">${esc(p)}</p>`).join('')}</section>`).join('')}
  <section class="course-sec"><h4 class="course-h4">Définitions à connaître</h4>
@@ -254,6 +261,7 @@ function renderCourse(f,d,s,level){
  <section class="course-sec"><h4 class="course-h4">Erreurs fréquentes</h4>
  <ul class="course-list erreurs">${c.erreurs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></section>
  <section class="course-sec"><h4 class="course-h4">Résumé, à retenir</h4><p class="course-resume">${esc(c.resume)}</p></section>
+ ${zeroFirst?'</details></section>':''}
  <section class="course-sec fiche"><h4 class="course-h4">✍️ Fiche à recopier dans ton cahier</h4>
  ${c.fiche.map(l=>`<p class="fiche-line">${esc(l)}</p>`).join('')}
  <p class="course-note">Recopie la fiche à la main, croquis compris. La main qui écrit ancre la mémoire.</p></section>

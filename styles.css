@@ -139,3 +139,17 @@ td.ar-cell{text-align:right}
  .traceletter{fill:#0b2447}
 }
 @media(max-width:380px){.course{font-size:16.5px;padding:15px 12px 6px}.course-title{font-size:23px}.symbolgrid{grid-template-columns:1fr}}
+
+/* Animations déclenchées à l’écran (Safari iPhone) : repli statique lisible par défaut */
+.schema .traceletter{fill:#0b2447;stroke-dasharray:none}
+.schema.anim-live .flowline{animation:flowdash 1.4s linear infinite}
+.schema.anim-live .drawpath,.schema.anim-live .drawrect,.schema.anim-live .drawline{stroke-dasharray:420;animation:drawpath 3.2s ease-in-out infinite alternate}
+.schema.anim-live .traceletter{stroke-dasharray:260;animation:tracefill 2.8s ease-in-out infinite alternate}
+.schema.anim-live .pop0{animation:popin .8s ease both}.schema.anim-live .pop1{animation:popin .8s .5s ease both}.schema.anim-live .pop2{animation:popin .8s 1s ease both}.schema.anim-live .pop3{animation:popin .8s 1.5s ease both}
+.schema.anim-live .pulse{animation:pulsept 1.8s ease-in-out infinite}
+.schema.anim-live .heartbeat{animation:heartbeat 1.5s ease-in-out infinite}
+.schema.anim-live .orbit{animation:orbitspin 9s linear infinite}.schema.anim-live .orbit2{animation:orbitspin 13s linear infinite reverse}.schema.anim-live .orbit3{animation:orbitspin 17s linear infinite}
+.schema.anim-paused *{animation-play-state:paused !important}
+.animbtns{display:flex;gap:6px;flex:none}
+.nextlesson summary{cursor:pointer;font-weight:800;color:var(--navy2);background:#eef2fa;border:1.5px solid #8a6d12;border-radius:12px;padding:12px;min-height:44px}
+@media (prefers-reduced-motion: reduce){.schema.anim-live *{animation:none !important}.schema .traceletter{fill:#0b2447;stroke-dasharray:none}}

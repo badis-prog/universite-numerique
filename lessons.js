@@ -3081,4 +3081,10 @@ const FOUNDATIONS={
   "check": "Ton idée tient en 4 cases vérifiables."
  }
 };
+
+/* Zéro absolu hors Coran/arabe : première leçon = fondations seulement. */
+FOUNDATIONS['Japonais'].intro='Zéro absolu : aucun mot japonais avant les signes. Le japonais utilise trois écritures : hiragana (mots japonais, grammaire, c’est par là qu’on commence), katakana (mots étrangers, plus tard), kanji (caractères de sens, encore plus tard). Cette première leçon ne contient que les hiragana : les 46 signes de base complets, leurs sons, leur tracé, la lecture de syllabes. Le mot merci et les phrases viendront dans la leçon suivante, quand les signes seront lus sans deviner.';
+FOUNDATIONS['Japonais'].steps=['Étape 1 : les 5 voyelles あ い う え お (a i u e o). Dis-les, écris-les, dans cet ordre, trois fois.','Étape 2 : ligne par ligne, dans l’ordre du tableau : K, S, T, N, H, M, Y, R, W. Pour chaque signe : son à voix haute, tracé trait par trait en suivant l’animation, recopie à la main trois fois. Exceptions à repérer dès maintenant : し shi, ち chi, つ tsu, ふ fu.','Étape 3 : signes spéciaux seulement après les 46 : deux points が ざ だ ば, petit cercle ぱ, petits ゃ ゅ ょ combinés, petit っ qui double la consonne suivante, voyelle longue.','Étape 4 : lecture guidée de syllabes et de suites de signes, sans chercher de sens : かき, すし, たこ, なに, はな, みみ, やま, さくら. Lis signe par signe, puis entier.','Étape 5 : contrôle. Lis le tableau en désordre, ligne S puis ligne T. Seulement quand les 46 signes sont lus sans deviner, passe à la leçon suivante : premiers mots, dont ありがとう merci, décomposé signe par signe.'];
+FOUNDATIONS['Japonais'].check='Preuve avant tout mot : tu lis les 46 hiragana de base ligne par ligne, tu écris les 5 voyelles et la ligne K de mémoire, et tu sais dire à quoi servent hiragana, katakana, kanji.';
+FOUNDATIONS['Russe'].intro='Zéro absolu : aucun mot russe avant l’alphabet. '+FOUNDATIONS['Russe'].intro;
 const LESSONS=COURSES;
