@@ -96,20 +96,9 @@ function findSubject(id){ const [fid,dn,sn]=id.split('|'); const f=FACULTIES.fin
 
 /* ---------- Leçons ---------- */
 function lessonBlocks(f,d,s,level){
-  const specific={
-   'Hifz et muraja‘a':['Objectif : consolider Al-Baqarah 26-35, début إِنَّ ٱللَّهَ, sans trou, à rythme lent, normal et de prière.','D’abord la muraja‘a du jour, toujours avant du nouveau. Récite le bloc en entier, note chaque endroit où tu butes, avec le premier mot du verset.','Pièges connus : liaisons entre versets, reprises de respiration au milieu, duo du verset 35. Une respiration n’est pas une hésitation.','Écoute Shuraim, puis récite sans regarder, puis départs aléatoires : on te donne un premier mot, tu continues.','À retenir : maîtriser, pas seulement réciter. Un bloc est consolidé quand tu le récites juste deux fois, à deux jours différents.'],
-   'Sarf':['Objectif : les fins de conjugaison, sans voyelles obligatoires. Tu écris les lettres, je corrige la terminaison.','Présent, duo : toujours ـانِ. يَعْلَمَانِ ils deux, تَعْلَمَانِ elles deux et vous deux. تُكَذِّبَانِ dans Ar-Rahman = vous deux, malgré le ت du début.','Présent, elles plusieurs : هنّ + ـنَ, يَعْلَمْنَ. Vous plusieurs femmes : أنتنّ + ـنَ, تَعْلَمْنَ. Le pronom décide, pas seulement la fin.','Présent, ils et vous plusieurs hommes : ـونَ, يَعْلَمُونَ, تَعْلَمُونَ. Passé, ils : ـوا, كَتَبُوا. Ils deux : كَتَبَا. Elles deux : كَتَبَتَا. Vous deux : كَتَبْتُمَا.','Futur : س + présent. سَيَعْلَمَانِ, سَتَعْلَمَانِ, سَيَعْلَمْنَ. À retenir : duo présent = ـانِ, toujours.'],
-   'Nahw':['Objectif : reconnaître la phrase nominale et la phrase verbale.','Phrase nominale : elle commence par un nom. اَلْعِلْمُ نُورٌ, la science est une lumière. Premier mot : sujet, deuxième : ce qu’on en dit.','Phrase verbale : elle commence par un verbe. كَتَبَ الطَّالِبُ الدَّرْسَ, l’élève a écrit la leçon. Verbe, puis qui fait l’action, puis quoi.','Méthode : cherche d’abord le verbe. S’il est en premier, phrase verbale. Sinon, phrase nominale.','À retenir : le premier mot donne le type de phrase.'],
-  };
-  const blocks=specific[s.name]||[
-   `Objectif de l’unité : ${s.unit}. Niveau ${level}, à ton rythme, sans année imposée.`,
-   `Pourquoi c’est important : ${s.goal}`,
-   `Le cours : on avance en petits blocs. D’abord l’idée principale en mots simples, ensuite un exemple concret, ensuite ce qu’il faut retenir, ensuite tu essaies.`,
-   `Exemple guidé : prends la première notion de « ${s.unit} », explique-la avec tes mots, puis donne un exemple de ta vie ou de tes études. Si tu sais l’expliquer simplement, tu commences à la maîtriser.`,
-   `Erreurs à éviter : aller trop vite, sauter l’exemple, passer au niveau suivant sans maîtrise réelle. Ici, on consolide avant d’avancer.`,
-   `À retenir : une notion à la fois, comprise, pratiquée, évaluée. Les unités suivantes se construisent avec le professeur, cours après cours.`,
-  ];
-  return blocks;
+  const blocks=LESSONS[s.name];
+  if(blocks) return blocks;
+  return L(s.goal,s.unit,'Demande la suite au professeur dans l’onglet Exercices.','Écris un exemple avec tes mots, puis demande la correction.','Note les mots nouveaux de cette unité.','Une notion à la fois : comprise, essayée, corrigée.');
 }
 function quizFor(s){
   if(s.name==='Sarf') return [
@@ -334,7 +323,7 @@ window.exportData=()=>{ const blob=new Blob([JSON.stringify(S,null,2)],{type:'ap
 window.importData=input=>{ const f=input.files[0]; if(!f)return; f.text().then(t=>{ try{ S=JSON.parse(t); save(); toast('Sauvegarde importée.'); tab('home'); }catch(e){ toast('Fichier illisible.'); } }); };
 
 /* ---------- PWA ---------- */
-if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=3').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
+if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=4').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; });
 
@@ -394,11 +383,9 @@ function scrUnit(c){const {f,d,s}=findSubject(c.id);S.last=c.id;save();
  const tabs=`<div class="tabs">${[['lecon','Leçon'],['exos','Exercices'],['quiz','Quiz']].map(t=>`<button class="${lessonState.tab===t[0]?'on':''}" onclick="lessonTab('${t[0]}','${c.id.replace(/'/g,"\\'")}','${c.level}')">${t[1]}</button>`).join('')}</div>`;
  let body='';
  if(lessonState.tab==='lecon'){body=`
-  <div class="card"><span class="tag">Niveau : ${esc(c.level)}</span><h3>${esc(s.unit)}</h3>
-  <p><b>Objectifs du cours</b></p><p>✓ ${esc(s.goal)}</p><p>✓ Comprendre, pratiquer, puis évaluer. Maîtrise réelle avant le niveau suivant.</p></div>
-  <div class="lesson-block"><b>${p+1}. ${p===0?'Le cours':p===blocks.length-1?'À retenir':'La suite du cours'}</b>
-  <p class="${/[\u0600-\u06FF]/.test(blocks[p])&&blocks[p].length<90?'ar':''}">${esc(blocks[p])}</p>
-  ${s.name==='Nahw'&&p===1?`<div class="card" style="background:#efe3bd"><p class="ar">اَلْكِتَابُ عَلَى الطَّاوِلَةِ</p><p>« Le livre est sur la table. » Phrase nominale : elle commence par un nom.</p></div>`:''}
+  <div class="card"><span class="tag">Niveau : ${esc(c.level)}</span><h3>${esc(s.unit)}</h3></div>
+  <div class="lesson-block"><b>${esc(blocks[p][0])}</b>
+  <p class="${/[\u0600-\u06FF]/.test(blocks[p][1])&&blocks[p][1].length<90?'ar':''}">${esc(blocks[p][1])}</p>
   </div>
   <div class="pager"><button onclick="lessonPage(-1)" aria-label="Précédent">‹</button><span>${p+1} / ${blocks.length}</span><button onclick="lessonPage(1)" aria-label="Suivant">›</button></div>
   ${p<blocks.length-1?`<button class="btn" onclick="lessonPage(1)">Continuer →</button>`:`<button class="btn" onclick="lessonTab('exos','${c.id.replace(/'/g,"\\'")}','${c.level}')">Passer aux exercices →</button>`}`;}
