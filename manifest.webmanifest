@@ -1,0 +1,20 @@
+{
+  "background_color": "#f7f2e7",
+  "description": "Université personnelle : Coran, arabe, langues, santé, arts, nutrition, entraînement.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "fr",
+  "name": "Université numérique de Badis",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "Université Badis",
+  "start_url": ".",
+  "theme_color": "#0b1f3a"
+}
