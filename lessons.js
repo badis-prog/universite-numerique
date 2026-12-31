@@ -1,5 +1,5 @@
 'use strict';
-/* Version 5 — vrais cours isolés et longs, gabarit adapté à chaque famille :
+/* Version 6 — fondations avant usage, vrais cours isolés et longs, gabarit adapté à chaque famille :
    Coran mushaf/décomposition/tajwid, arabe lettres/racines, langues alphabets/sons/dialogues,
    santé anatomie/systèmes/assiette/mouvement, architecture plans/coupes/perspectives,
    théâtre corps/voix/scène, nucléaire atomes/symboles/réactions, IA flux/écrans,
@@ -715,18 +715,18 @@ const COURSES={
  'Présentation claire, voyelles pleines, présent simple. L’oreille fait la moitié du travail.',
  ['Mi chiamo Badis. Vengo dalla Francia.','Essere identité, stare état','Voyelles finales prononcées','Come stai? Sto bene.','Dialogue à voix haute']),
 
-'Russe':C('L’alphabet cyrillique, premiers mots',
+'Russe':C('L’alphabet cyrillique complet, puis les premiers mots',
  ['Lire les 33 lettres du cyrillique sans peur','Ne plus confondre les fausses amies : Р, С, В, Н, Х','Te présenter et dire les premiers mots'],
- [['1. L’alphabet : trois familles de lettres',
+ [['1. Après l’alphabet complet : les trois familles, pour ancrer',
    'Le cyrillique compte 33 lettres. Famille 1, mêmes formes et mêmes sons qu’en latin : А К М О Т. Famille 2, les fausses amies, formes connues sons différents : Р se lit R, С se lit S, В se lit V, Н se lit N, Х se lit Kh, У se lit Ou. Famille 3, les nouvelles : Б B, Г G, Д D, Ж J, З Z, И I, Л L, П P, Ф F, Ц Ts, Ч Tch, Ш Ch, Щ Chch, Ъ signe dur, Ы son spécial, Ь signe mou, Э È, Ю You, Я Ya.',
    'Apprends famille par famille, en écrivant chaque lettre à la main. Le tracé animé ci-dessous montre le geste : suis-le du doigt, puis recopie. Dix minutes de lecture par jour, mots simples, et l’alphabet devient automatique.'],
-  ['2. Premiers mots, lettre par lettre',
+  ['2. Seulement maintenant : premiers mots, lettre par lettre',
    'привет, bonjour familier. здравствуйте, bonjour poli. спасибо, merci. да, oui. нет, non. Lis-les lettre par lettre à voix haute avant de les dire entiers : п-р-и-в-е-т, privet.',
    'мама maman, папа papa, дом maison, книга livre, спорт sport. Chaque mot lu lentement est une victoire sur les fausses amies : le Р de привет est un R, le С de спасибо est un S.'],
-  ['3. Se présenter',
+  ['3. Après les mots : se présenter en phrases',
    'Меня зовут Бадис, je m’appelle Badis, littéralement « on m’appelle Badis ». Я из Франции, je viens de France. Я учу арабский, j’apprends l’arabe. Я хочу понимать Коран, je veux comprendre le Coran.',
    'Pas d’articles en russe : pas de le, la, un à choisir. Un souci de moins, et des phrases plus courtes.'],
-  ['4. Lire pour de vrai',
+  ['4. Pièges et lecture pour de vrai, après les bases',
    'L’alphabet maîtrisé, c’est la porte ouverte : enseignes, noms, premiers textes. Lis chaque jour quelques mots nouveaux, lettre par lettre d’abord, entiers ensuite, toujours à voix haute.',
    'Le russe récompense la régularité : l’alphabet d’abord, sans peur, puis le vocabulaire par familles de mots comme en arabe.']],
  [['Алфавит','Alfavit : alphabet'],
@@ -805,7 +805,7 @@ const COURSES={
   ['2. Salutations',
    '你好 nǐ hǎo, bonjour. 谢谢 xièxie, merci. 再见 zàijiàn, au revoir. Dis-les lentement, tons exagérés, puis normalement. Le pinyin n’est pas du français : x se prononce entre s et ch doux, q entre ts et tch.',
    'Chaque salutation apprise avec son ton juste dès le départ évite de devoir désapprendre plus tard.'],
-  ['3. Se présenter',
+  ['3. Après les mots : se présenter en phrases',
    '我叫巴迪斯 wǒ jiào Bādísī, je m’appelle Badis. 我来自法国 wǒ láizì Fǎguó, je viens de France. 我在学阿拉伯语 wǒ zài xué Ālābóyǔ, j’apprends l’arabe.',
    'Les caractères (hànzì) se décomposent en éléments, comme les racines arabes : des pièces de sens assemblées. On les apprend par familles, geste à l’appui.'],
   ['4. Le rythme des tons',
@@ -1288,5 +1288,1797 @@ const COURSES={
  ['Construire le produit complet avant le premier client','Confondre passion et marché','Compter les compliments comme des preuves','Investir avant le test petit'],
  'Problème réel, test petit, paiements comme preuve. Ensuite seulement, construire.',
  ['Problème + client précis','Test petit, coût zéro','Paiements > compliments','Coût d’acquisition surveillé','Construire après la preuve']),
+};
+/* Version 6 — audit prérequis : fondations avant tout usage, 34 matières. Russe : 33 lettres complètes avant syllabes, mots, phrases, pièges. */
+const FOUNDATIONS={
+ "Hifz et muraja‘a": {
+  "titre": "0. Fondations avant le bloc : signes et repères du mushaf",
+  "intro": "Avant de consolider, tu dois savoir lire les repères de la page : fin de verset, division, premier mot, arrêt propre. Sans ces repères, on récite au hasard.",
+  "table": [
+   "0. Fondations avant le bloc : signes et repères du mushaf",
+   [
+    "Signe",
+    "Nom",
+    "Ce que tu fais"
+   ],
+   [
+    [
+     "۝",
+     "Fin de verset",
+     "Repérer la couture vers le verset suivant"
+    ],
+    [
+     "۞",
+     "Division",
+     "Repérer une grande partie"
+    ],
+    [
+     "ـٰ",
+     "Alif suscrit",
+     "Prononcer la lettre écrite en petit"
+    ],
+    [
+     "Premier mot",
+     "Repère d’entrée",
+     "Partir de là sans numéro"
+    ],
+    [
+     "Waqf",
+     "Arrêt",
+     "Reprendre ensuite au mot entier"
+    ]
+   ]
+  ],
+  "steps": [
+   "Ouvre la page, pointe chaque ۝ du bloc.",
+   "Nomme le premier mot de chaque verset.",
+   "Seulement ensuite, récite le bloc."
+  ],
+  "check": "Tu sais entrer dans le bloc par son premier mot et repérer ses coutures."
+ },
+ "Suivi des sourates et versets": {
+  "titre": "0. Fondations avant la carte : les mots du suivi",
+  "intro": "Avant les chiffres du recensement, les trois états et la fiche de bloc doivent être clairs, sinon la carte classe au feeling.",
+  "table": [
+   "0. Fondations avant la carte : les mots du suivi",
+   [
+    "Mot",
+    "Sens simple",
+    "Preuve"
+   ],
+   [
+    [
+     "Maîtrisé",
+     "Juste et stable",
+     "2 jours différents"
+    ],
+    [
+     "Fragile",
+     "Connu avec trous",
+     "Butées notées"
+    ],
+    [
+     "À consolider",
+     "Appris, pas ancré",
+     "Retests à faire"
+    ],
+    [
+     "Juz’",
+     "1 des 30 parties",
+     "Repère de page"
+    ],
+    [
+     "Recouvrement",
+     "Compté deux fois",
+     "À retirer du total"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis les trois états à voix haute.",
+   "Classe un bloc exemple.",
+   "Puis seulement lis ton recensement."
+  ],
+  "check": "Tu distingues maîtrisé, fragile, à consolider sans impression."
+ },
+ "Tajwid": {
+  "titre": "0. Fondations avant les règles : où naissent les sons",
+  "intro": "Avant madd et ghunna, situe les sorties : lèvres, dents, langue, gorge. Une règle sans sortie comprise devient du par cœur fragile.",
+  "table": [
+   "0. Fondations avant les règles : où naissent les sons",
+   [
+    "Zone",
+    "Lettres repères",
+    "Geste"
+   ],
+   [
+    [
+     "Lèvres",
+     "ب م و",
+     "Fermer ou arrondir"
+    ],
+    [
+     "Dents",
+     "ت د ط",
+     "Langue contre les dents"
+    ],
+    [
+     "Palais",
+     "ج ش ي",
+     "Milieu de langue relevé"
+    ],
+    [
+     "Gorge",
+     "ح ع ه ء",
+     "Souffle au fond"
+    ],
+    [
+     "Nez",
+     "ن م",
+     "Ghunna quand la règle l’exige"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dis chaque lettre lentement.",
+   "Pointe la zone sur le croquis de profil.",
+   "Puis passe aux arrêts et prolongations."
+  ],
+  "check": "Tu sais dire où naît ح, ع, ق, ص avant de les corriger."
+ },
+ "Tafsir": {
+  "titre": "0. Fondations avant le sens : les mots-outils",
+  "intro": "Avant d’interpréter, on apprend à lire un verset : mots difficiles, qui parle, à qui, idée simple. Aucune interprétation avant ces quatre pas.",
+  "table": [
+   "0. Fondations avant le sens : les mots-outils",
+   [
+    "Pas",
+    "Question",
+    "Exemple 26"
+   ],
+   [
+    [
+     "1",
+     "Mots difficiles ?",
+     "بَعُوضَةً = moustique"
+    ],
+    [
+     "2",
+     "Qui parle ?",
+     "Allah s’adresse aux hommes"
+    ],
+    [
+     "3",
+     "À qui ?",
+     "Croyants et refusants"
+    ],
+    [
+     "4",
+     "Idée simple ?",
+     "L’exemple sépare vérité et refus"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis le verset.",
+   "Souligne les mots inconnus.",
+   "Réponds aux 4 questions, puis résume."
+  ],
+  "check": "Tu sais résumer sans inventer."
+ },
+ "Sciences du Coran": {
+  "titre": "0. Fondations avant l’histoire : quatre mots",
+  "intro": "Wahy, scribe, mushaf, qira’a : sans ces mots, l’histoire de la compilation se mélange.",
+  "table": [
+   "0. Fondations avant l’histoire : quatre mots",
+   [
+    "Mot",
+    "Sens",
+    "Image"
+   ],
+   [
+    [
+     "Wahy",
+     "Révélation",
+     "Ce qui descend"
+    ],
+    [
+     "Scribe",
+     "Écrivain de la révélation",
+     "La main qui écrit"
+    ],
+    [
+     "Mushaf",
+     "Exemplaire écrit",
+     "Le livre entre tes mains"
+    ],
+    [
+     "Qira’a",
+     "Lecture transmise",
+     "Hafs sur ton mushaf"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dis les 4 mots et leur sens.",
+   "Montre Hafs sur ta page de titre.",
+   "Puis raconte les 3 étapes."
+  ],
+  "check": "Tu distingues texte, exemplaire et lecture."
+ },
+ "Sciences du hadith": {
+  "titre": "0. Fondations avant les degrés : isnad et matn",
+  "intro": "Avant sahih/hasan/da‘if, sépare la chaîne du texte. C’est le tri de base de toute la matière.",
+  "table": [
+   "0. Fondations avant les degrés : isnad et matn",
+   [
+    "Partie",
+    "Question",
+    "Exemple"
+   ],
+   [
+    [
+     "Isnad",
+     "Qui a transmis à qui ?",
+     "Chaîne de noms"
+    ],
+    [
+     "Matn",
+     "Qu’est-ce qui est rapporté ?",
+     "Paroles ou actes"
+    ],
+    [
+     "Rawi",
+     "Qui transmet ?",
+     "Un maillon"
+    ],
+    [
+     "Degré",
+     "Quel niveau de preuve ?",
+     "Sahih, hasan, da‘if"
+    ]
+   ]
+  ],
+  "steps": [
+   "Prends une citation.",
+   "Sépare chaîne et texte.",
+   "Puis seulement parle du degré."
+  ],
+  "check": "Tu ne confonds plus chaîne et texte."
+ },
+ "Étude des hadiths": {
+  "titre": "0. Fondations avant la leçon : lire une référence",
+  "intro": "Avant le sens, une référence complète : texte, rapporteur, recueil. Sans elle, on n’étudie pas, on répète.",
+  "table": [
+   "0. Fondations avant la leçon : lire une référence",
+   [
+    "Élément",
+    "À noter",
+    "Pourquoi"
+   ],
+   [
+    [
+     "Texte",
+     "Mots exacts",
+     "Éviter les déformations"
+    ],
+    [
+     "Rapporteur",
+     "Qui le rapporte",
+     "Chaîne vérifiable"
+    ],
+    [
+     "Recueil",
+     "Livre, chapitre ou numéro",
+     "Retrouver la source"
+    ],
+    [
+     "Degré",
+     "Sahih, hasan, da‘if",
+     "Savoir la force de preuve"
+    ]
+   ]
+  ],
+  "steps": [
+   "Écris les 4 éléments.",
+   "Vérifie qu’aucun manque.",
+   "Puis lis le sens."
+  ],
+  "check": "Tu refuses une citation sans référence."
+ },
+ "Sarf": {
+  "titre": "0. Fondations avant le duo : personnes et nombres",
+  "intro": "Avant ـانِ, ـونَ, ـنَ, il faut les personnes : je, tu, il, elle, nous, vous, ils, elles ; et les nombres : un, deux, plusieurs. Le duo n’existe qu’après ce tableau.",
+  "table": [
+   "0. Fondations avant le duo : personnes et nombres",
+   [
+    "Personne",
+    "Singulier",
+    "Duo (2)",
+    "Pluriel"
+   ],
+   [
+    [
+     "Il / elle",
+     "هو / هي",
+     "هما",
+     "هم / هنّ"
+    ],
+    [
+     "Tu",
+     "أنتَ / أنتِ",
+     "أنتما",
+     "أنتم / أنتنّ"
+    ],
+    [
+     "Je / nous",
+     "أنا",
+     "—",
+     "نحن"
+    ],
+    [
+     "Fin présent",
+     "ـُ",
+     "ـانِ",
+     "ـونَ / ـنَ"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis le tableau ligne par ligne.",
+   "Dis : un, deux, plusieurs, pour il puis elle.",
+   "Puis seulement apprends les fins du verbe."
+  ],
+  "check": "Tu sais qui est هما, هنّ, أنتنّ avant de conjuguer."
+ },
+ "Nahw": {
+  "titre": "0. Fondations avant les phrases : nom, verbe, particule",
+  "intro": "Avant phrase nominale ou verbale, trie les mots : nom, verbe, particule. Et repère la fin du mot, là où se voit la fonction.",
+  "table": [
+   "0. Fondations avant les phrases : nom, verbe, particule",
+   [
+    "Type",
+    "Question test",
+    "Exemple"
+   ],
+   [
+    [
+     "Nom",
+     "Qui ? quoi ?",
+     "الكتابُ le livre"
+    ],
+    [
+     "Verbe",
+     "Que fait-il ?",
+     "كتبَ il a écrit"
+    ],
+    [
+     "Particule",
+     "Relie ou précise",
+     "في dans, على sur"
+    ],
+    [
+     "Fin ـُ ـَ ـِ",
+     "Fonction dans la phrase",
+     "ـُ sujet souvent"
+    ]
+   ]
+  ],
+  "steps": [
+   "Trie 6 mots en 3 colonnes.",
+   "Repère la fin de chaque nom.",
+   "Puis construis les deux phrases."
+  ],
+  "check": "Tu distingues nom, verbe, particule sans hésiter."
+ },
+ "Vocabulaire et racines": {
+  "titre": "0. Fondations avant les familles : lettres et racine",
+  "intro": "Une racine, ce sont 3 lettres porteuses du sens. Avant la famille ع-ل-م, apprends à isoler les 3 lettres et à voir les lettres ajoutées autour.",
+  "table": [
+   "0. Fondations avant les familles : lettres et racine",
+   [
+    "Élément",
+    "Exemple",
+    "Rôle"
+   ],
+   [
+    [
+     "Racine",
+     "ع ل م",
+     "Sens : savoir"
+    ],
+    [
+     "Schéma",
+     "فاعل",
+     "Celui qui fait : عالم"
+    ],
+    [
+     "Préfixe",
+     "يـ dans يعلم",
+     "Personne et temps"
+    ],
+    [
+     "Suffixe",
+     "ـون dans يعلمون",
+     "Pluriel masculin"
+    ]
+   ]
+  ],
+  "steps": [
+   "Entoure les 3 lettres de racine.",
+   "Nommez les lettres ajoutées.",
+   "Puis lis la famille entière."
+  ],
+  "check": "Tu retrouves ع ل م dans علم, يعلم, عالم."
+ },
+ "Lecture et compréhension": {
+  "titre": "0. Fondations avant le passage : voyelles et signes",
+  "intro": "Avant de résumer, déchiffre : voyelles courtes, soukoun, shadda, lettres longues. Lire juste d’abord, comprendre ensuite.",
+  "table": [
+   "0. Fondations avant le passage : voyelles et signes",
+   [
+    "Signe",
+    "Son",
+    "Exemple"
+   ],
+   [
+    [
+     "ـَ ـِ ـُ",
+     "a i ou",
+     "كَتَبَ kataba"
+    ],
+    [
+     "ـْ",
+     "Soukoun, consonne nette",
+     "يَكْتُبْ yaktub"
+    ],
+    [
+     "ـّ",
+     "Shadda, lettre doublée",
+     "مُعَلِّم mou‘allim"
+    ],
+    [
+     "ا و ي",
+     "Voyelles longues",
+     "كتاب kitâb"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis syllabe par syllabe.",
+   "Puis mot entier.",
+   "Puis phrase et résumé."
+  ],
+  "check": "Tu déchiffres sans deviner les voyelles."
+ },
+ "Compréhension orale": {
+  "titre": "0. Fondations avant l’écoute : sons et mots-questions",
+  "intro": "Avant un dialogue, les mots qui annoncent la réponse : qui, quoi, où, quand, pourquoi. Et les sons à ne pas confondre.",
+  "table": [
+   "0. Fondations avant l’écoute : sons et mots-questions",
+   [
+    "Mot",
+    "Sens",
+    "Réponse attendue"
+   ],
+   [
+    [
+     "من",
+     "Qui ?",
+     "Une personne"
+    ],
+    [
+     "ما / ماذا",
+     "Quoi ?",
+     "Une chose"
+    ],
+    [
+     "أين",
+     "Où ?",
+     "Un lieu"
+    ],
+    [
+     "متى",
+     "Quand ?",
+     "Un moment"
+    ],
+    [
+     "لماذا",
+     "Pourquoi ?",
+     "Une raison"
+    ]
+   ]
+  ],
+  "steps": [
+   "Écoute la question.",
+   "Repère le mot-question.",
+   "Prédis le type de réponse, puis écoute."
+  ],
+  "check": "Tu sais ce que la réponse doit contenir."
+ },
+ "Expression orale": {
+  "titre": "0. Fondations avant de parler : je, tu, verbes de base",
+  "intro": "Avant raconter ta journée, les briques : أنا, أنتَ, أنتِ, et les verbes je vais, je fais, je veux au présent.",
+  "table": [
+   "0. Fondations avant de parler : je, tu, verbes de base",
+   [
+    "Brique",
+    "Arabe",
+    "Sens"
+   ],
+   [
+    [
+     "Je",
+     "أنا",
+     "Moi"
+    ],
+    [
+     "Tu (homme/femme)",
+     "أنتَ / أنتِ",
+     "Toi"
+    ],
+    [
+     "Je veux",
+     "أريد",
+     "Vouloir"
+    ],
+    [
+     "Je vais",
+     "أذهب",
+     "Aller"
+    ],
+    [
+     "Je fais",
+     "أفعل",
+     "Faire"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dis les 5 briques.",
+   "Ajoute un mot : أريد الماء.",
+   "Puis raconte ta journée."
+  ],
+  "check": "Tu construis une phrase orale simple sans blocage."
+ },
+ "Expression écrite": {
+  "titre": "0. Fondations avant les cinq phrases : construire une phrase",
+  "intro": "Une phrase = qui + fait quoi + complément. Avant d’écrire ta journée, ce squelette et trois connecteurs.",
+  "table": [
+   "0. Fondations avant les cinq phrases : construire une phrase",
+   [
+    "Partie",
+    "Exemple",
+    "Rôle"
+   ],
+   [
+    [
+     "Qui",
+     "أنا",
+     "Sujet"
+    ],
+    [
+     "Verbe",
+     "أكتب",
+     "Action"
+    ],
+    [
+     "Complément",
+     "الدرس",
+     "Objet"
+    ],
+    [
+     "ثم",
+     "Puis",
+     "Enchaîner"
+    ],
+    [
+     "لأن",
+     "Parce que",
+     "Expliquer"
+    ]
+   ]
+  ],
+  "steps": [
+   "Écris le squelette.",
+   "Remplis chaque case.",
+   "Puis écris tes 5 phrases."
+  ],
+  "check": "Tes phrases ont un sujet, un verbe, un sens complet."
+ },
+ "Balagha": {
+  "titre": "0. Fondations avant la comparaison : sens propre, image",
+  "intro": "Avant les figures, distingue le sens propre (réel) et l’image (comparaison). Une comparaison a toujours : comparé, comparant, point commun.",
+  "table": [
+   "0. Fondations avant la comparaison : sens propre, image",
+   [
+    "Élément",
+    "Question",
+    "Exemple"
+   ],
+   [
+    [
+     "Comparé",
+     "De quoi parle-t-on ?",
+     "La science"
+    ],
+    [
+     "Comparant",
+     "À quoi ressemble-t-elle ?",
+     "Une lumière"
+    ],
+    [
+     "Point commun",
+     "Pourquoi ?",
+     "Elle guide"
+    ],
+    [
+     "Sens propre",
+     "Réel ou image ?",
+     "Image ici"
+    ]
+   ]
+  ],
+  "steps": [
+   "Repère les 3 éléments.",
+   "Dis le point commun.",
+   "Puis lis la comparaison coranique."
+  ],
+  "check": "Tu décomposes une image sans la prendre au pied de la lettre."
+ },
+ "Anglais": {
+  "titre": "0. Foundations avant les phrases : sons, pronoms, be",
+  "intro": "Avant de te présenter, les pronoms et le verbe be : I am, you are, he/she is. Sans eux, chaque phrase casse.",
+  "table": [
+   "0. Foundations avant les phrases : sons, pronoms, be",
+   [
+    "Pronom",
+    "Be",
+    "Exemple"
+   ],
+   [
+    [
+     "I",
+     "am",
+     "I am Badis"
+    ],
+    [
+     "You",
+     "are",
+     "You are French"
+    ],
+    [
+     "He / She",
+     "is",
+     "He is a student"
+    ],
+    [
+     "We / They",
+     "are",
+     "They are here"
+    ],
+    [
+     "What / Where",
+     "Question",
+     "What is your name?"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dis I am, you are, he is.",
+   "Ajoute ton prénom et ton pays.",
+   "Puis pose les questions."
+  ],
+  "check": "Tu sais dire qui tu es et demander un nom."
+ },
+ "Espagnol": {
+  "titre": "0. Fundamentos avant ser/estar : voyelles et pronoms",
+  "intro": "Cinq voyelles toujours pareilles : a e i o u. Puis yo, tú, él, ella, et ser au présent, avant de comparer ser et estar.",
+  "table": [
+   "0. Fundamentos avant ser/estar : voyelles et pronoms",
+   [
+    "Pronom",
+    "Ser",
+    "Exemple"
+   ],
+   [
+    [
+     "Yo",
+     "soy",
+     "Yo soy Badis"
+    ],
+    [
+     "Tú",
+     "eres",
+     "Tú eres de Francia"
+    ],
+    [
+     "Él / Ella",
+     "es",
+     "Ella es estudiante"
+    ],
+    [
+     "Nosotros",
+     "somos",
+     "Somos estudiantes"
+    ],
+    [
+     "Vosotros",
+     "sois",
+     "Vosotros sois amigos"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis a e i o u à voix haute.",
+   "Conjugue ser.",
+   "Puis seulement ser contre estar."
+  ],
+  "check": "Tu prononces les voyelles sans les déformer."
+ },
+ "Allemand": {
+  "titre": "0. Grundlagen avant la phrase : alphabet et sein",
+  "intro": "Umlauts ä ö ü et ß d’abord, pronoms ich/du/er/sie, verbe sein. La place du verbe vient après ces briques.",
+  "table": [
+   "0. Grundlagen avant la phrase : alphabet et sein",
+   [
+    "Pronom",
+    "Sein",
+    "Exemple"
+   ],
+   [
+    [
+     "Ich",
+     "bin",
+     "Ich bin Badis"
+    ],
+    [
+     "Du",
+     "bist",
+     "Du bist aus Frankreich"
+    ],
+    [
+     "Er / Sie",
+     "ist",
+     "Sie ist Studentin"
+    ],
+    [
+     "Wir",
+     "sind",
+     "Wir sind hier"
+    ],
+    [
+     "Ä Ö Ü ß",
+     "Sons spéciaux",
+     "Mädchen, schön, grün, Straße"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis ä ö ü ß.",
+   "Conjugue sein.",
+   "Puis place le verbe en 2e position."
+  ],
+  "check": "Tu sais dire ich bin avant de construire."
+ },
+ "Italien": {
+  "titre": "0. Fondamenti avant les phrases : voyelles pleines",
+  "intro": "Voyelles a e i o u toujours pleines, pronoms io/tu/lui/lei, verbe essere. La présentation vient après.",
+  "table": [
+   "0. Fondamenti avant les phrases : voyelles pleines",
+   [
+    "Pronom",
+    "Essere",
+    "Exemple"
+   ],
+   [
+    [
+     "Io",
+     "sono",
+     "Io sono Badis"
+    ],
+    [
+     "Tu",
+     "sei",
+     "Tu sei francese"
+    ],
+    [
+     "Lui / Lei",
+     "è",
+     "Lei è studentessa"
+    ],
+    [
+     "Noi",
+     "siamo",
+     "Noi siamo qui"
+    ],
+    [
+     "Voi",
+     "siete",
+     "Voi siete amici"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis les 5 voyelles.",
+   "Conjugue essere.",
+   "Puis présente-toi."
+  ],
+  "check": "Tu prononces chaque voyelle, sans en manger."
+ },
+ "Russe": {
+  "titre": "0. Fondations avant tout mot : les 33 lettres du cyrillique, complètes",
+  "intro": "Ici, aucun mot avant l’alphabet. Tu apprends les 33 lettres dans l’ordre, majuscule et minuscule, son, équivalent français, geste à recopier. Les fausses amies sont signalées dans le tableau, mais les pièges détaillés viennent après les bases. Seulement après ce tableau et la lecture de syllabes, tu liras des mots, puis des phrases.",
+  "table": [
+   "Alphabet cyrillique complet : 33 lettres, dans l’ordre",
+   [
+    "N°",
+    "Majuscule",
+    "Minuscule",
+    "Son",
+    "Équivalent français",
+    "Tracé / repère à recopier"
+   ],
+   [
+    [
+     "1",
+     "А",
+     "а",
+     "a",
+     "comme papa",
+     "2 traits obliques + barre"
+    ],
+    [
+     "2",
+     "Б",
+     "б",
+     "b",
+     "comme balle",
+     "barre haute, ventre bas"
+    ],
+    [
+     "3",
+     "В",
+     "в",
+     "v",
+     "FAUSSE AMIE : pas B",
+     "comme un B latin, son V"
+    ],
+    [
+     "4",
+     "Г",
+     "г",
+     "g",
+     "comme gare",
+     "angle droit"
+    ],
+    [
+     "5",
+     "Д",
+     "д",
+     "d",
+     "comme dame",
+     "triangle sur pieds"
+    ],
+    [
+     "6",
+     "Е",
+     "е",
+     "ié",
+     "comme hier",
+     "barres horizontales"
+    ],
+    [
+     "7",
+     "Ё",
+     "ё",
+     "io",
+     "comme yo",
+     "Е + 2 points, toujours accentué"
+    ],
+    [
+     "8",
+     "Ж",
+     "ж",
+     "j",
+     "comme jour",
+     "étoile à 6 branches"
+    ],
+    [
+     "9",
+     "З",
+     "з",
+     "z",
+     "comme zoo",
+     "comme un 3"
+    ],
+    [
+     "10",
+     "И",
+     "и",
+     "i",
+     "comme midi",
+     "N latin inversé"
+    ],
+    [
+     "11",
+     "Й",
+     "й",
+     "ï bref",
+     "comme paille",
+     "И + petit arc"
+    ],
+    [
+     "12",
+     "К",
+     "к",
+     "k",
+     "comme kilo",
+     "comme K latin"
+    ],
+    [
+     "13",
+     "Л",
+     "л",
+     "l",
+     "comme lune",
+     "arche pointue"
+    ],
+    [
+     "14",
+     "М",
+     "м",
+     "m",
+     "comme maman",
+     "comme M latin"
+    ],
+    [
+     "15",
+     "Н",
+     "н",
+     "n",
+     "FAUSSE AMIE : pas H",
+     "comme H latin, son N"
+    ],
+    [
+     "16",
+     "О",
+     "о",
+     "o",
+     "comme moto",
+     "rond"
+    ],
+    [
+     "17",
+     "П",
+     "п",
+     "p",
+     "comme papa",
+     "portique"
+    ],
+    [
+     "18",
+     "Р",
+     "р",
+     "r",
+     "FAUSSE AMIE : pas P",
+     "comme P latin, son R roulé"
+    ],
+    [
+     "19",
+     "С",
+     "с",
+     "s",
+     "FAUSSE AMIE : pas C",
+     "comme C latin, son S"
+    ],
+    [
+     "20",
+     "Т",
+     "т",
+     "t",
+     "comme table",
+     "comme T latin"
+    ],
+    [
+     "21",
+     "У",
+     "у",
+     "ou",
+     "comme loup",
+     "comme Y latin"
+    ],
+    [
+     "22",
+     "Ф",
+     "ф",
+     "f",
+     "comme fête",
+     "rond barré vertical"
+    ],
+    [
+     "23",
+     "Х",
+     "х",
+     "kh",
+     "comme Bach, gorge",
+     "comme X latin"
+    ],
+    [
+     "24",
+     "Ц",
+     "ц",
+     "ts",
+     "comme tsar",
+     "portique + queue"
+    ],
+    [
+     "25",
+     "Ч",
+     "ч",
+     "tch",
+     "comme tchat",
+     "comme un 4"
+    ],
+    [
+     "26",
+     "Ш",
+     "ш",
+     "ch",
+     "comme chat",
+     "3 barres verticales"
+    ],
+    [
+     "27",
+     "Щ",
+     "щ",
+     "chtch long",
+     "ch + tch fondus",
+     "Ш + queue"
+    ],
+    [
+     "28",
+     "Ъ",
+     "ъ",
+     "signe dur",
+     "aucun son seul",
+     "sépare nettement"
+    ],
+    [
+     "29",
+     "Ы",
+     "ы",
+     "i gorge",
+     "entre i et ou, gorge",
+     "Ь + barre"
+    ],
+    [
+     "30",
+     "Ь",
+     "ь",
+     "signe mou",
+     "adoucit avant lui",
+     "petit ventre"
+    ],
+    [
+     "31",
+     "Э",
+     "э",
+     "è",
+     "comme mère",
+     "C inversé barré"
+    ],
+    [
+     "32",
+     "Ю",
+     "ю",
+     "iou",
+     "comme you",
+     "barre + rond"
+    ],
+    [
+     "33",
+     "Я",
+     "я",
+     "ia",
+     "comme yaourt",
+     "R latin inversé"
+    ]
+   ]
+  ],
+  "steps": [
+   "Étape 1 : lis le tableau en entier, lettre par lettre, à voix haute. Ne saute aucune lettre : А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я.",
+   "Étape 2 : recopie chaque lettre à la main, majuscule puis minuscule, en disant son son. Suis le tracé animé pour Д Ж Л Ф Ц Я, puis fais pareil pour les autres avec le repère du tableau.",
+   "Étape 3 : lecture de syllabes, avant les mots : ма, па, да, на, ра, са, ва, ка ; мо, по, до, но, ро, со, во, ко ; му, пу, ду, ну, ру, су ; мы, ты, вы. Lis lentement, puis plus vite.",
+   "Étape 4 : contrôle éclair des fausses amies, seulement maintenant : Р = R, С = S, В = V, Н = N, Х = Kh, У = Ou. Dis-les sans regarder le tableau.",
+   "Étape 5 seulement : premiers mots, lettre par lettre, puis entiers : мама, папа, дом, да, нет, спасибо, привет. Les phrases de présentation viennent après les mots."
+  ],
+  "check": "Preuve avant les mots : tu peux réciter les 33 lettres dans l’ordre, donner le son de chacune, et lire ма, па, да, на sans confondre Р, С, В, Н."
+ },
+ "Japonais": {
+  "titre": "0. Fondations avant tout mot : les 46 hiragana de base",
+  "intro": "Aucun mot avant les signes. Cinq voyelles, puis chaque ligne, puis les signes spéciaux. Les mots viennent après le tableau complet.",
+  "table": [
+   "0. Fondations avant tout mot : les 46 hiragana de base",
+   [
+    "Ligne",
+    "Signes",
+    "Sons"
+   ],
+   [
+    [
+     "Voyelles",
+     "あ い う え お",
+     "a i u e o"
+    ],
+    [
+     "K",
+     "か き く け こ",
+     "ka ki ku ke ko"
+    ],
+    [
+     "S",
+     "さ し す せ そ",
+     "sa shi su se so"
+    ],
+    [
+     "T",
+     "た ち つ て と",
+     "ta chi tsu te to"
+    ],
+    [
+     "N",
+     "な に ぬ ね の",
+     "na ni nu ne no"
+    ],
+    [
+     "H",
+     "は ひ ふ へ ほ",
+     "ha hi fu he ho"
+    ],
+    [
+     "M",
+     "ま み む め も",
+     "ma mi mu me mo"
+    ],
+    [
+     "Y",
+     "や ゆ よ",
+     "ya yu yo"
+    ],
+    [
+     "R",
+     "ら り る れ ろ",
+     "ra ri ru re ro"
+    ],
+    [
+     "W",
+     "わ を ん",
+     "wa wo n"
+    ],
+    [
+     "Spéciaux",
+     "が ざ だ ば ぱ",
+     "ga za da ba pa (points)"
+    ],
+    [
+     "Petits",
+     "ゃ ゅ ょ っ",
+     "ya yu yo combinés, っ double"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis ligne par ligne, signe par signe.",
+   "Écris chaque signe, ordre des traits.",
+   "Lis des syllabes, puis seulement des mots."
+  ],
+  "check": "Tu lis les 46 signes de base avant こんにちは."
+ },
+ "Mandarin": {
+  "titre": "0. Fondations avant les salutations : pinyin et tons",
+  "intro": "Avant 你好, le pinyin (sons écrits en lettres latines) et les 4 tons : même syllabe, ton différent, sens différent.",
+  "table": [
+   "0. Fondations avant les salutations : pinyin et tons",
+   [
+    "Ton",
+    "Courbe",
+    "Exemple ma"
+   ],
+   [
+    [
+     "1er",
+     "Haut et plat —",
+     "mā 妈 maman"
+    ],
+    [
+     "2e",
+     "Monte ↗",
+     "má 麻 chanvre"
+    ],
+    [
+     "3e",
+     "Descend puis remonte",
+     "mǎ 马 cheval"
+    ],
+    [
+     "4e",
+     "Tombe sec ↘",
+     "mà 骂 gronder"
+    ],
+    [
+     "Neutre",
+     "Léger, court",
+     "ma 吗 question"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dis ma aux 4 tons.",
+   "Trace la courbe de la main.",
+   "Puis seulement 你好 nǐ hǎo."
+  ],
+  "check": "Tu distingues mā, má, mǎ, mà à l’oreille et à la voix."
+ },
+ "Médecine": {
+  "titre": "0. Fondations avant les systèmes : cellule, tissu, organe",
+  "intro": "Avant les grands systèmes, l’échelle du corps : cellule, tissu, organe, système. Et les directions : haut/bas, devant/derrière, droite/gauche.",
+  "table": [
+   "0. Fondations avant les systèmes : cellule, tissu, organe",
+   [
+    "Niveau",
+    "Exemple",
+    "Sens"
+   ],
+   [
+    [
+     "Cellule",
+     "Neurone",
+     "Plus petite unité vivante"
+    ],
+    [
+     "Tissu",
+     "Muscle",
+     "Cellules semblables ensemble"
+    ],
+    [
+     "Organe",
+     "Cœur",
+     "Tissus qui travaillent ensemble"
+    ],
+    [
+     "Système",
+     "Circulatoire",
+     "Organes reliés, une fonction"
+    ],
+    [
+     "Homéostasie",
+     "37 °C stable",
+     "Équilibre intérieur maintenu"
+    ]
+   ]
+  ],
+  "steps": [
+   "Monte l’échelle à voix haute.",
+   "Place cœur, muscle, neurone.",
+   "Puis lis les grands systèmes."
+  ],
+  "check": "Tu sais où se situe un organe dans l’échelle."
+ },
+ "Anatomie": {
+  "titre": "0. Fondations avant squelette et muscles : directions et plans",
+  "intro": "Avant les noms d’os, les directions du corps et les plans de coupe. Sans eux, chaque description est floue.",
+  "table": [
+   "0. Fondations avant squelette et muscles : directions et plans",
+   [
+    "Terme",
+    "Sens",
+    "Exemple"
+   ],
+   [
+    [
+     "Antérieur",
+     "Devant",
+     "Poitrine"
+    ],
+    [
+     "Postérieur",
+     "Derrière",
+     "Dos"
+    ],
+    [
+     "Supérieur",
+     "Vers le haut",
+     "Tête"
+    ],
+    [
+     "Inférieur",
+     "Vers le bas",
+     "Pieds"
+    ],
+    [
+     "Plan sagittal",
+     "Coupe droite/gauche",
+     "Profil"
+    ],
+    [
+     "Plan frontal",
+     "Coupe devant/derrière",
+     "Face"
+    ]
+   ]
+  ],
+  "steps": [
+   "Pointe devant, derrière, haut, bas sur toi.",
+   "Imagine les 2 coupes.",
+   "Puis apprends os et muscles."
+  ],
+  "check": "Tu décris une position sans ambiguïté."
+ },
+ "Physiologie": {
+  "titre": "0. Fondations avant la circulation : pression, débit, gaz",
+  "intro": "Avant le trajet du sang : pression (pousse), débit (quantité par minute), oxygène et CO2, cavités et valves du cœur.",
+  "table": [
+   "0. Fondations avant la circulation : pression, débit, gaz",
+   [
+    "Mot",
+    "Sens simple",
+    "Repère"
+   ],
+   [
+    [
+     "Pression",
+     "Force qui pousse le sang",
+     "Artères > veines"
+    ],
+    [
+     "Débit",
+     "Volume par minute",
+     "Cœur au repos ≈ 5 L/min"
+    ],
+    [
+     "O2 / CO2",
+     "Oxygène / gaz carbonique",
+     "Poumons échangent"
+    ],
+    [
+     "Oreillette",
+     "Reçoit le sang",
+     "2 en haut"
+    ],
+    [
+     "Ventricule",
+     "Éjecte le sang",
+     "2 en bas"
+    ],
+    [
+     "Valve",
+     "Porte anti-retour",
+     "Sens unique"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dis pression, débit, O2, CO2.",
+   "Place oreillettes et ventricules.",
+   "Puis suis la circulation."
+  ],
+  "check": "Tu sais pourquoi le sang avance dans un seul sens."
+ },
+ "Nutrition et performance": {
+  "titre": "0. Fondations avant les objectifs : unités et macros",
+  "intro": "Avant 2 800-3 100 kcal, les unités : kilocalorie, gramme, et les 3 macros. Sans elles, les chiffres ne veulent rien dire.",
+  "table": [
+   "0. Fondations avant les objectifs : unités et macros",
+   [
+    "Unité / macro",
+    "Valeur",
+    "Exemple"
+   ],
+   [
+    [
+     "1 kcal",
+     "Énergie",
+     "Étiquette des aliments"
+    ],
+    [
+     "Protéines",
+     "4 kcal/g",
+     "Viande, œufs, lait"
+    ],
+    [
+     "Glucides",
+     "4 kcal/g",
+     "Riz, pain, dattes"
+    ],
+    [
+     "Lipides",
+     "9 kcal/g",
+     "Huile, beurre de cacahuète"
+    ],
+    [
+     "Eau",
+     "0 kcal",
+     "Indispensable quand même"
+    ]
+   ]
+  ],
+  "steps": [
+   "Lis une étiquette.",
+   "Calcule 10 g de lipides = 90 kcal.",
+   "Puis fixe ton objectif."
+  ],
+  "check": "Tu lis une étiquette sans te tromper d’unité."
+ },
+ "Renforcement physique": {
+  "titre": "0. Fondations avant les séances : mouvements de base",
+  "intro": "Avant séries et répétitions, les 5 mouvements : pousser, tirer, squat, charnière, gainage. Et la règle douleur : gêne musculaire oui, douleur articulaire non.",
+  "table": [
+   "0. Fondations avant les séances : mouvements de base",
+   [
+    "Mouvement",
+    "Exemple sans matériel",
+    "Zone"
+   ],
+   [
+    [
+     "Pousser",
+     "Pompes",
+     "Pecs, épaules, triceps"
+    ],
+    [
+     "Tirer",
+     "Rowing serviette",
+     "Dos, biceps"
+    ],
+    [
+     "Squat",
+     "Squat au poids du corps",
+     "Jambes, fessiers"
+    ],
+    [
+     "Charnière",
+     "Pont fessier",
+     "Arrière des cuisses"
+    ],
+    [
+     "Gainage",
+     "Planche",
+     "Abdos, dos"
+    ]
+   ]
+  ],
+  "steps": [
+   "Nomme les 5 mouvements.",
+   "Fais 3 répétitions lentes de chaque.",
+   "Puis suis la séance."
+  ],
+  "check": "Tu sais classer chaque exercice dans sa famille."
+ },
+ "Architecture": {
+  "titre": "0. Fondations avant le plan : point, ligne, échelle, symboles",
+  "intro": "Avant de lire un plan : échelle, nord, murs, porte, fenêtre. Ces symboles d’abord, le projet ensuite.",
+  "table": [
+   "0. Fondations avant le plan : point, ligne, échelle, symboles",
+   [
+    "Symbole",
+    "Sens",
+    "À recopier"
+   ],
+   [
+    [
+     "Trait épais",
+     "Mur porteur",
+     "━━━"
+    ],
+    [
+     "Arc",
+     "Ouverture de porte",
+     "Quart de cercle"
+    ],
+    [
+     "Double trait fin",
+     "Fenêtre",
+     "═ dans le mur"
+    ],
+    [
+     "N ↑",
+     "Nord",
+     "Orientation"
+    ],
+    [
+     "1:50",
+     "Échelle",
+     "1 cm = 50 cm réels"
+    ],
+    [
+     "Cote",
+     "Mesure écrite",
+     "3,20 m"
+    ]
+   ]
+  ],
+  "steps": [
+   "Recopie les 6 symboles.",
+   "Lis l’échelle à voix haute.",
+   "Puis lis le plan entier."
+  ],
+  "check": "Tu lis murs, porte, fenêtre, nord, échelle avant tout projet."
+ },
+ "Jeu d’acteur": {
+  "titre": "0. Fondations avant la scène : souffle, posture, articulation",
+  "intro": "Avant un texte, l’instrument : respiration basse, posture ancrée, voyelles et consonnes nettes.",
+  "table": [
+   "0. Fondations avant la scène : souffle, posture, articulation",
+   [
+    "Base",
+    "Geste",
+    "Contrôle"
+   ],
+   [
+    [
+     "Souffle",
+     "Ventre qui se gonfle",
+     "Main sur le ventre"
+    ],
+    [
+     "Posture",
+     "Pieds ancrés, dos long",
+     "Regard horizontal"
+    ],
+    [
+     "Voyelles",
+     "a e i o u pleines",
+     "Bouche ouverte"
+    ],
+    [
+     "Consonnes",
+     "p t k nets",
+     "Sans crier"
+    ],
+    [
+     "Silence",
+     "Pause tenue",
+     "Ne pas combler"
+    ]
+   ]
+  ],
+  "steps": [
+   "Respire bas 5 fois.",
+   "Dis les voyelles lentement.",
+   "Puis joue la scène."
+  ],
+  "check": "Ta voix porte sans forcer."
+ },
+ "Sciences nucléaires": {
+  "titre": "0. Fondations avant la radioactivité : l’atome et sa notation",
+  "intro": "Avant α β γ : proton, neutron, électron, et la notation ²³⁵U décomposée. Les symboles viennent après l’atome.",
+  "table": [
+   "0. Fondations avant la radioactivité : l’atome et sa notation",
+   [
+    "Particule",
+    "Charge",
+    "Place"
+   ],
+   [
+    [
+     "Proton",
+     "+",
+     "Noyau"
+    ],
+    [
+     "Neutron",
+     "0",
+     "Noyau"
+    ],
+    [
+     "Électron",
+     "−",
+     "Autour du noyau"
+    ],
+    [
+     "²³⁵U",
+     "235 = protons + neutrons",
+     "U = uranium, 92 protons"
+    ],
+    [
+     "Isotope",
+     "Même élément, neutrons différents",
+     "¹²C et ¹⁴C"
+    ]
+   ]
+  ],
+  "steps": [
+   "Dessine un atome simple.",
+   "Décompose ²³⁵U.",
+   "Puis apprends α β γ."
+  ],
+  "check": "Tu lis une notation d’isotope sans panique."
+ },
+ "Intelligence artificielle": {
+  "titre": "0. Fondations avant les modèles : données, token, contexte",
+  "intro": "Avant de parler de modèle : donnée, token (morceau de texte), contexte (ce que l’IA voit), probabilité (elle prédit, elle ne sait pas).",
+  "table": [
+   "0. Fondations avant les modèles : données, token, contexte",
+   [
+    "Mot",
+    "Sens simple",
+    "Exemple"
+   ],
+   [
+    [
+     "Donnée",
+     "Exemple appris",
+     "Textes d’entraînement"
+    ],
+    [
+     "Token",
+     "Morceau de mot",
+     "« bon » + « jour »"
+    ],
+    [
+     "Contexte",
+     "Ce qui est visible",
+     "Ta question + l’historique"
+    ],
+    [
+     "Probabilité",
+     "Suite la plus probable",
+     "Pas une certitude"
+    ],
+    [
+     "Hallucination",
+     "Réponse fausse assurée",
+     "À vérifier toujours"
+    ]
+   ]
+  ],
+  "steps": [
+   "Définis les 5 mots.",
+   "Donne un exemple de chaque.",
+   "Puis lis comment répond un modèle."
+  ],
+  "check": "Tu sais pourquoi une IA peut se tromper avec assurance."
+ },
+ "No-Code": {
+  "titre": "0. Fondations avant le projet : page, bloc, champ, bouton",
+  "intro": "Avant de construire : page, bloc, champ de formulaire, bouton, base de données, automatisation. Six briques, puis le projet.",
+  "table": [
+   "0. Fondations avant le projet : page, bloc, champ, bouton",
+   [
+    "Brique",
+    "Rôle",
+    "Exemple"
+   ],
+   [
+    [
+     "Page",
+     "Écran",
+     "Accueil"
+    ],
+    [
+     "Bloc",
+     "Morceau de page",
+     "Titre, image"
+    ],
+    [
+     "Champ",
+     "Saisie",
+     "Nom, e-mail"
+    ],
+    [
+     "Bouton",
+     "Action",
+     "Envoyer"
+    ],
+    [
+     "Base",
+     "Données rangées",
+     "Liste de clients"
+    ],
+    [
+     "Automatisation",
+     "Si… alors…",
+     "E-mail après inscription"
+    ]
+   ]
+  ],
+  "steps": [
+   "Nomme les 6 briques sur un écran connu.",
+   "Dessine ta page en boîtes.",
+   "Puis construis."
+  ],
+  "check": "Tu sais de quoi une page est faite avant de la fabriquer."
+ },
+ "E-commerce": {
+  "titre": "0. Fondations avant l’offre : prix, coût, marge, conversion",
+  "intro": "Avant de vendre : prix, coût complet, marge, taux de conversion. Les chiffres d’abord, la page ensuite.",
+  "table": [
+   "0. Fondations avant l’offre : prix, coût, marge, conversion",
+   [
+    "Mot",
+    "Calcul",
+    "Exemple"
+   ],
+   [
+    [
+     "Prix",
+     "Ce que paie le client",
+     "50 €"
+    ],
+    [
+     "Coût complet",
+     "Produit + envoi + frais",
+     "32 €"
+    ],
+    [
+     "Marge",
+     "Prix − coût",
+     "18 €"
+    ],
+    [
+     "Conversion",
+     "Acheteurs / visiteurs",
+     "3 / 100 = 3 %"
+    ],
+    [
+     "Panier moyen",
+     "Total / commandes",
+     "55 €"
+    ]
+   ]
+  ],
+  "steps": [
+   "Calcule une marge.",
+   "Calcule une conversion.",
+   "Puis construis l’offre."
+  ],
+  "check": "Tu sais si une vente rapporte ou perd de l’argent."
+ },
+ "Entrepreneuriat": {
+  "titre": "0. Fondations avant l’idée : problème, client, valeur, prix",
+  "intro": "Avant de tester : problème précis, client précis, valeur promise, prix annoncé. Sans ces quatre cases, pas de test.",
+  "table": [
+   "0. Fondations avant l’idée : problème, client, valeur, prix",
+   [
+    "Case",
+    "Question",
+    "Exemple"
+   ],
+   [
+    [
+     "Problème",
+     "Qui souffre de quoi ?",
+     "Débutants perdus en arabe"
+    ],
+    [
+     "Client",
+     "Qui paie ?",
+     "Adulte débutant"
+    ],
+    [
+     "Valeur",
+     "Quel résultat ?",
+     "Lire en 4 semaines"
+    ],
+    [
+     "Prix",
+     "Combien, annoncé ?",
+     "Première séance 15 €"
+    ],
+    [
+     "Preuve",
+     "Paiement ou compliment ?",
+     "Paiement seulement"
+    ]
+   ]
+  ],
+  "steps": [
+   "Remplis les 4 cases.",
+   "Annonce un prix.",
+   "Puis lance le test petit."
+  ],
+  "check": "Ton idée tient en 4 cases vérifiables."
+ }
 };
 const LESSONS=COURSES;

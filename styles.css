@@ -81,7 +81,7 @@ th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:va
 @media(min-width:760px){main{max-width:680px}h1{font-size:36px}}
 @media(max-width:380px){body{font-size:16px}.hero .uni{font-size:29px}#bottomnav button{font-size:10px}}
 
-/* Version 5 : cours isolé long, fond clair très contrasté, croquis animés qui enseignent */
+/* Version 6 : cours isolé long, fond clair très contrasté, croquis animés qui enseignent */
 .course{background:linear-gradient(180deg,#fffdf6,#fffaf0);color:#101c30;border:1.5px solid var(--gold);border-radius:20px;padding:18px 16px 8px;margin:12px 0;box-shadow:0 10px 28px #00000055;font-size:17.5px;line-height:1.6}
 .course-head{border-bottom:3px double var(--gold);padding-bottom:12px;margin-bottom:6px;text-align:center}
 .course-title{font-family:Georgia,serif;font-size:26px;line-height:1.25;color:var(--navy2);margin:10px 0 6px}

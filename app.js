@@ -95,7 +95,7 @@ const subjectId=(f,d,s)=>`${f}|${d}|${s}`;
 function findSubject(id){ const [fid,dn,sn]=id.split('|'); const f=FACULTIES.find(x=>x.id===fid); const d=f.depts.find(x=>x.name===dn); const s=d.subjects.find(x=>x.name===sn); return {f,d,s}; }
 
 /* ---------- Leçons ---------- */
-/* ---------- Cours isolés Version 5 : gabarit adapté à chaque famille ---------- */
+/* ---------- Cours isolés Version 6, fondations d’abord : gabarit adapté à chaque famille ---------- */
 const FAMILY={
  coran:{nom:'Gabarit Coran',desc:'Page de mushaf, décomposition mot à mot, tajwid, écoute Shuraim / Sudais / Al-Husary puis récitation sans audio.'},
  arabe:{nom:'Gabarit Arabe',desc:'Lettres et formes, racines en arbre, schémas de conjugaison et d’analyse. Écriture sans voyelles obligatoires.'},
@@ -224,7 +224,8 @@ function tableHTML(t){
 function renderCourse(f,d,s,level){
  const c=courseFor(s),fam=FAMILY[f.id]||FAMILY.arts;
  if(!c)return `<div class="course"><p>Leçon en préparation pour ${esc(s.name)}. Demande-la au professeur.</p></div>`;
- const plan=[...c.sections.map(x=>x[0]),'Définitions à connaître',c.table[0],c.schema[1],c.decomp[0],'Symboles et signes à reproduire','Exemple guidé pas à pas','Erreurs fréquentes','Résumé et fiche à recopier'];
+ const fond=(typeof FOUNDATIONS!=='undefined'&&FOUNDATIONS[s.name])||null;
+ const plan=[...(fond?[fond.titre]:[]),...c.sections.map(x=>x[0]),'Définitions à connaître',c.table[0],c.schema[1],c.decomp[0],'Symboles et signes à reproduire','Exemple guidé pas à pas','Erreurs fréquentes','Résumé et fiche à recopier'];
  const tts=TTSLANG[s.name];
  const speakTxt=c.decomp[2].map(r=>r[0]).join('. ');
  return `<article class="course" aria-label="Leçon ${esc(s.name)}">
@@ -234,7 +235,8 @@ function renderCourse(f,d,s,level){
  <ul class="course-list">${c.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>
  <section class="course-sec"><h4 class="course-h4">Plan du cours</h4>
  <ol class="course-plan">${plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
- <p class="course-note">Ceci est ton cours, isolé et complet. Lis-le en entier, dans l’ordre, en défilant. Les exercices viennent après, sur l’écran suivant.</p></section>
+ <p class="course-note">Ceci est ton cours, isolé et complet. Lis-le en entier, dans l’ordre, en défilant. Les fondations d’abord : aucune notion n’est utilisée avant d’être enseignée. Les exercices viennent après, sur l’écran suivant.</p></section>
+ ${fond?`<section class="course-sec fondations"><h4 class="course-h4">${esc(fond.titre)}</h4><p>${esc(fond.intro)}</p>${tableHTML(fond.table)}<h4 class="course-h4">Entraînement de base, dans l’ordre</h4><ol class="course-steps">${fond.steps.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p class="course-resume">✅ Contrôle avant de continuer : ${esc(fond.check)}</p></section>`:''}
  ${c.sections.map(sec=>`<section class="course-sec"><h4 class="course-h4">${esc(sec[0])}</h4>
    ${sec.slice(1).map(p=>p.startsWith('• ')?`<p class="course-bullet">${esc(p.slice(2))}</p>`:`<p class="${isAr(p)&&p.length<90?'ar':''}">${esc(p)}</p>`).join('')}</section>`).join('')}
  <section class="course-sec"><h4 class="course-h4">Définitions à connaître</h4>
@@ -481,7 +483,7 @@ window.exportData=()=>{ const blob=new Blob([JSON.stringify(S,null,2)],{type:'ap
 window.importData=input=>{ const f=input.files[0]; if(!f)return; f.text().then(t=>{ try{ S=JSON.parse(t); save(); toast('Sauvegarde importée.'); tab('home'); }catch(e){ toast('Fichier illisible.'); } }); };
 
 /* ---------- PWA ---------- */
-if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=5').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
+if('serviceWorker' in navigator){ addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js?v=6').then(r=>r.update()).catch(()=>{}); let reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){reloaded=true; location.reload();} }); }); }
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; });
 
